@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# TELEMAC run products (re-created by run_telemac.py; results file is ~65 MB)
+data/telemac/malpasset/*.slf
+data/telemac/malpasset/*_20??-*/
+data/telemac/malpasset/user_fortran/
+data/telemac/malpasset/*.cli
+data/telemac/malpasset/*.txt
+data/telemac/malpasset/t2d_malpasset-nerd.cas
+# SWMM run products (re-created by run_swmm_scenarios.py in ~1 s)
+data/swmm/runs/

@@ -1,0 +1,72 @@
+# ---------------------------------------------------------------------------
+# CHI demo configuration. Everything a user might want to tweak lives here.
+# Units: metric (m, m/s, m3/s, mm, mm/h) unless stated otherwise.
+# ---------------------------------------------------------------------------
+
+paths:
+  telemac_root: /opt/telemac/v9.1.2          # HOMETEL (where openTELEMAC is installed)
+  telemac_case_dir: data/telemac/malpasset    # our working copy of the official example
+  telemac_cas: t2d_malpasset_demo.cas         # steering file we run
+  telemac_results: data/telemac/malpasset/r2d_malpasset_demo.slf
+  swmm_base_inp: data/swmm/epa_example1_lid.inp   # EPA SWMM "Example 1" (shipped with pyswmm tests)
+  swmm_runs_dir: data/swmm/runs
+  media_dir: media
+
+# --------------------------- Part A: TELEMAC-2D -----------------------------
+telemac:
+  ncores: 4                 # MPI processes for the run
+  observation_points:       # (name, x, y) in the Malpasset mesh coordinates (m)
+    # Gauges of the 1964 EDF 1:400 physical model, from the official
+    # validation script examples/telemac2d/malpasset/vnv_malpasset.py
+    - {name: "P6 (gorge, 0.5 km below dam)", x: 4947.0, y: 4289.0}
+    - {name: "P10 (mid valley)", x: 8585.0, y: 3443.0}
+    - {name: "P14 (floodplain near Fréjus)", x: 12723.0, y: 2485.0}
+
+render:
+  fps: 12
+  dpi: 110
+  width_px: 1280
+  height_px: 720
+  depth_vmin: 0.0           # colour limits for water depth (m)
+  depth_vmax: 60.0
+  dry_threshold: 0.05       # depths below this (m) are drawn as dry land
+  quiver_every: 12          # arrow grid spacing = 250 m x quiver_every / 12
+  max_frames: 201           # cap on frames (results are sub-sampled to this)
+  orbit_degrees: 90         # 3D camera orbit over the whole animation
+  vertical_exaggeration: 5.0
+  depth_vmax_3d: 25.0       # tighter colour range so shallow floodplain water reads blue
+
+# --------------------------- Part B: SWMM 1D --------------------------------
+# Chicago design storm (Keifer & Chu, 1957) built from an IDF curve of the form
+#     i = a / (t + b)^c        i in mm/h, t in minutes
+#
+# !!! ILLUSTRATIVE PARAMETERS ONLY !!!
+# These a, b, c values were chosen to give intensities typical of southern
+# Ontario (1-h intensity ~32, ~52, ~86 mm/h;
+# 5-min intensity ~92, ~150, ~248 mm/h). For real Guelph design work use
+# the ECCC Engineering Climate Datasets (IDF files for Guelph / Guelph Turfgrass
+# station) or the City of Guelph Development Engineering Manual IDF table.
+storms:
+  duration_min: 180         # total storm duration
+  timestep_min: 5           # hyetograph block length
+  peak_ratio: 0.4           # r: time to peak / duration
+  idf:
+    "2yr":   {a: 1010.0, b: 15.0, c: 0.80}
+    "10yr":  {a: 1645.0, b: 15.0, c: 0.80}
+    "100yr": {a: 2720.0, b: 15.0, c: 0.80}
+  # Climate uplift applied to intensity (e.g. +15% = 1.15 x intensity)
+  uplifts: [0.0, 0.15, 0.30]
+
+swmm:
+  routing: DYNWAVE          # dynamic wave so pipes can surcharge and nodes flood
+  routing_step_s: 5
+  report_step_min: 1
+  sim_hours: 8
+  # LID option: permeable pavement (defined in swmm_scenarios.permeable_pavement)
+  # on the residential subcatchments.
+  lid:
+    control: PermPave
+    subcatchments: ["1", "2", "3", "4", "5"]
+    area_fraction: 0.08     # fraction of each subcatchment covered by LID
+    from_impervious_pct: 40 # % of impervious runoff routed onto the LID
+  animate_scenario: "100yr_+30%_noLID"

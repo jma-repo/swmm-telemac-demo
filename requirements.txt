@@ -1,0 +1,17 @@
+# Python 3.12 (3.11 also fine). Pinned versions that this demo was run with.
+numpy==2.5.5
+scipy==1.18.1          # needed by TELEMAC's own Python scripts
+pandas==3.1.1
+matplotlib==3.11.2
+pyyaml==6.0.4
+xarray==2026.9.0
+xarray-selafin==0.2.6  # reads TELEMAC .slf files
+swmm-api==0.4.76       # read/edit/write .inp, parse .rpt/.out
+swmm-toolkit==0.17.0   # OWA SWMM 5.2 engine used by swmm-api to run models
+pyvista==0.49.3        # 3D rendering (pulls in vtk)
+vtk==9.7.2
+imageio==2.38.2
+imageio-ffmpeg==0.8.2
+pytest==9.2.0
+# Optional: pyswmm==2.2.0 is where data/swmm/epa_example1_lid.inp came from
+# (pyswmm/tests/data/model_lids.inp = EPA SWMM "Example 1" with LIDs).
