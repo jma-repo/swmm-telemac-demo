@@ -70,3 +70,11 @@ swmm:
     area_fraction: 0.08     # fraction of each subcatchment covered by LID
     from_impervious_pct: 40 # % of impervious runoff routed onto the LID
   animate_scenario: "100yr_+30%_noLID"
+
+# ------------------- Part B -> 2D: TELEMAC on the SWMM catchment ------------
+urban2d:
+  case_dir: data/telemac/urban
+  swmm_scenario: "100yr_+30%_noLID"   # its node flooding becomes 2D point sources
+  storm: "100yr_+30%"                 # same storm for rain-on-mesh
+  duration_min: 240
+  max_triangle_area_m2: 12.0

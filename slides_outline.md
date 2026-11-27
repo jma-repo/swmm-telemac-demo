@@ -41,6 +41,12 @@ up to 15:00.
 - Numbers: permeable pavement cuts flooding −72% at 2-yr but only −15% at 100-yr +30%. Peak outfall flow levels off at ~1.4 m³/s because the pipes are full, and the extra water appears on the surface. **That surface water is exactly what the 2D model is for.**
 - Say: 18 runs in ~1 s; continuity < 0.06% on every run; Chicago storms from IDF (illustrative — real Guelph IDF from ECCC Engineering Climate Datasets).
 
+## 5b. 1D → 2D on a TELEMAC mesh (1:30) — 9:00–10:30
+**Headline:** where the manhole overflow actually goes.
+- On screen: `media/urban2d_compare.mp4` (left: SWMM overflow as point sources; right: rain-on-mesh, no pipes).
+- Numbers: 16,305 m³ handed over with volume conserved; 1.2 ha vs 3.45 ha deeper than 10 cm; 55 s runtime on 55,600 triangles.
+- Be upfront: the ground is synthetic, built from manhole rim levels, and the coupling is one-way.
+
 ## 6. The 1D/2D bridge and how I'd help CHI (3:00) — 10:00–13:00
 **Headline:** the manhole is the handshake between SWMM and TELEMAC.
 - On screen: the exchange diagram from `docs/1d2d_bridge.md`, plus the quasi-2D vs TELEMAC table.

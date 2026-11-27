@@ -10,3 +10,8 @@ data/telemac/malpasset/*.txt
 data/telemac/malpasset/t2d_malpasset-nerd.cas
 # SWMM run products (re-created by run_swmm_scenarios.py in ~1 s)
 data/swmm/runs/
+# 2D runs on the SWMM catchment (re-created by run_urban_2d.py)
+data/telemac/urban/*.slf
+data/telemac/urban/*.cli
+data/telemac/urban/*_20??-*/
+data/telemac/urban/user_fortran-*/

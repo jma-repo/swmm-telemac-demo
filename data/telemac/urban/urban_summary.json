@@ -1,0 +1,30 @@
+{
+  "coupled": {
+    "runtime_s": 55.1,
+    "sources": [
+      "9",
+      "10",
+      "13",
+      "14",
+      "15",
+      "16",
+      "19",
+      "22",
+      "23",
+      "24"
+    ],
+    "swmm_flood_volume_m3": 16304.9,
+    "initial_volume_m3": 0.0,
+    "final_volume_m3": 79.24858,
+    "relative_error_cumulated": 1.845991e-05,
+    "correct_end": true
+  },
+  "rain": {
+    "runtime_s": 81.4,
+    "storm_depth_mm": 156.2,
+    "initial_volume_m3": 0.0,
+    "final_volume_m3": 233.6961,
+    "relative_error_cumulated": -2.040484e-14,
+    "correct_end": true
+  }
+}

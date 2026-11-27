@@ -1,0 +1,3 @@
+scenario,area_over_10cm_ha,area_over_30cm_ha,max_depth_m,max_speed_ms,peak_surface_volume_m3,time_of_peak_volume_min,runtime_s,volume_error
+coupled,1.2,0.12,0.43,1.72,4598,81,55.1,1.845991e-05
+rain,3.45,0.6,0.64,1.77,15280,80,81.4,-2.040484e-14

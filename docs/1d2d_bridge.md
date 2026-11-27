@@ -30,6 +30,15 @@ flowchart LR
   └────────────────────────────────────────────────► outfall ─┘
 ```
 
+## What this repo already does: one-way 1D → 2D
+
+`run_urban_2d.py` takes SWMM's node-flooding hydrograph at each of the 10 overflowing manholes
+(1-min, the 100-yr +30% storm) and feeds it to TELEMAC-2D as time-varying point sources
+(`SOURCES FILE`). The whole 16,305 m³ reaches the 2D surface and flows along the streets to the outlet.
+That is the up arrow below. The down arrow (inlets capturing street water back into the pipes) needs a
+two-way exchange at every time step, which is what PCSWMM + TELEMAC integration provides.
+A rain-on-mesh run with no pipes is the comparison: it floods about three times the area.
+
 ## Exchange points
 
 | Item | 1D side (SWMM) | 2D side (TELEMAC) | Exchange law |

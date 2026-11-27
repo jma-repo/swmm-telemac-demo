@@ -151,3 +151,22 @@ Things to remember:
 - **Say how you check AI output.** Run everything, add tests (16 pytest tests), compare against benchmarks, check mass balance, and question any number that looks "too clean".
 - **Tie it to CHI.** "Their clients will use AI too. Someone who can check AI-generated models and scripts, and explain them in support tickets and training, is useful to CHI."
 - **Avoid two traps.** Don't say "I did it all myself". Don't say "the AI did everything". Both damage trust.
+
+---
+
+### 14. "Your 2D model of the SWMM catchment: is the terrain real? Why rain-on-mesh as well?"
+- **No.** EPA Example 1 is schematic, so I built a synthetic ground: a thin-plate spline through
+  the manhole rim levels (invert + max depth), with streets lowered 0.25 m along the pipe routes.
+  It is consistent with the SWMM model, but it is not a real place. With a LiDAR DEM the same
+  script would interpolate the DEM instead.
+- **One-way 1D → 2D.** SWMM's node-flooding hydrographs become TELEMAC point sources. The
+  volume check is exact: 16,305 m³ out of SWMM and 16,302 m³ into TELEMAC. The limitation is
+  that water on the street cannot drain back into inlets. That return path is what proper
+  two-way coupling (PCSWMM + TELEMAC) adds.
+- **Rain-on-mesh** is a common screening method: rain falls directly on the 2D mesh, with
+  losses from an SCS curve number set by each subcatchment's imperviousness. With no pipes it is
+  a worst case: 3.45 ha floods deeper than 10 cm, against 1.2 ha when the pipes carry most of
+  the water. The comparison shows how much the minor system is worth.
+- **Numerics:** finite volume (HLLC) with a variable time step at Courant 0.9. It is robust for
+  thin sheet flow and wetting and drying. Manning n = 0.025. Outlet: water level prescribed just
+  below the ground, so it behaves as a free fall.

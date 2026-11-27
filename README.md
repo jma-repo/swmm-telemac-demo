@@ -12,8 +12,8 @@ flood model, then turns the results into decision-ready animations.**
 
 ```bash
 python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
-source telemac_env.sh && python run_telemac.py && python run_swmm_scenarios.py
-python make_telemac_media.py --only validation 2d dashboard 3d html && python make_swmm_media.py && pytest -q
+source telemac_env.sh && python run_telemac.py && python run_swmm_scenarios.py && python run_urban_2d.py
+python make_telemac_media.py --only validation 2d dashboard 3d html && python make_swmm_media.py && python make_urban_media.py && pytest -q
 ```
 
 On **Windows**, install openTELEMAC with the official automatic installer, which bundles gfortran,
@@ -28,6 +28,8 @@ run_telemac.py              copies the official Malpasset case, edits the .cas w
 run_swmm_scenarios.py       3 storms x 3 uplifts x {no LID, LID} = 18 SWMM runs -> media/swmm_results.csv
 make_telemac_media.py       validation chart, 2D MP4/GIF, dashboard MP4, 3D MP4, HTML viewer, friction sensitivity
 make_swmm_media.py          flooding summary chart, animated network GIF/MP4
+run_urban_2d.py             TELEMAC-2D on the SWMM catchment: 1D->2D (manhole overflow as sources) and rain-on-mesh
+make_urban_media.py         max-depth comparison map, side-by-side animation, flood statistics
 chi_demo/
   storms.py                 IDF curve + Chicago hyetograph (built from cumulative depth, so volume is exact)
   swmm_scenarios.py         swmm-api: edit .inp, add permeable pavement, run OWA SWMM, parse .rpt
@@ -36,6 +38,8 @@ chi_demo/
   telemac_plots.py          matplotlib tripcolor flood map, dashboard, validation vs physical model
   telemac_3d.py             PyVista terrain + water surface + camera orbit
   viewer_html.py            single-file offline HTML viewer (canvas, slider, hover, click-to-plot)
+  urban_mesh.py             mesh + synthetic DEM + curve numbers for EPA Example 1 (Triangle, TelemacFile)
+  urban_plots.py            2D flood maps and animation for the SWMM catchment
   anim.py                   save a matplotlib animation as MP4/GIF
 pcswmm/export_max_depths.py IronPython-2.7-compatible PCSWMM script (stdlib only)
 docs/1d2d_bridge.md         how Part A and Part B couple in a 1D/2D model
@@ -68,6 +72,23 @@ times (`media/telemac_sensitivity.png`).
 | 10-yr | 3,386 | 1,365 | −60% |
 | 100-yr | 9,777 | 7,196 | −26% |
 | 100-yr +30% | 16,308 | 13,846 | −15% |
+
+**From 1D to 2D: TELEMAC-2D on the SWMM catchment** (`run_urban_2d.py`). The same 100-yr +30% storm, on 55,600 triangles (42 ha), finite volumes (HLLC):
+
+| | 1D→2D: SWMM manhole overflow as point sources | Rain-on-mesh, no pipes (SCS CN losses) |
+|---|---|---|
+| Water put on the surface | 16,305 m³ (= SWMM node flooding) | 44,668 m³ net rain |
+| Area deeper than 10 cm | 1.2 ha | 3.45 ha |
+| Max depth | 0.43 m | 0.64 m |
+| Runtime (4 cores, 4 h simulated) | 55 s | 81 s |
+| Relative volume error | 1.8 × 10⁻⁵ | 2 × 10⁻¹⁴ |
+
+![2D comparison](media/urban2d_maxdepth.png)
+
+EPA Example 1 has no real terrain, so the ground is **synthetic**: a smooth surface through the manhole rim
+levels, with streets lowered 0.25 m along the pipe alignments. The coupling is **one-way**: street water
+cannot re-enter the pipes. The rain-on-mesh run uses the official `pluie` example's user Fortran (block
+hyetograph + spatial curve number) unchanged. The coupled run needs no Fortran.
 
 All 18 runs have routing and runoff continuity errors below 0.06%. Peak outfall flow levels off at
 about 1.3–1.5 m³/s because the trunk pipes are full. Extra rain floods at the manholes instead of

@@ -13,5 +13,7 @@ vtk==9.7.2
 imageio==2.38.2
 imageio-ffmpeg==0.8.2
 pytest==9.2.0
+triangle==20250106     # quality triangular meshing (Shewchuk's Triangle)
+shapely==2.2.0         # polygons for the mesh domain and streets
 # Optional: pyswmm==2.2.0 is where data/swmm/epa_example1_lid.inp came from
 # (pyswmm/tests/data/model_lids.inp = EPA SWMM "Example 1" with LIDs).
