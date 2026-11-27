@@ -131,3 +131,23 @@ This is my data-engineering background applied to hydraulics.
 - Initial volume 96.75 Mm³. That is the reservoir plus the part of the sea inside the domain, so it is larger than the ~50 Mm³ released.
 - SWMM: EPA Example 1, 8 subcatchments (~29 ha), 13 junctions, 1 outfall, dynamic wave, 5 s step.
 - 100-yr +0 % storm: 120 mm in 3 h, 5-min peak 248 mm/h (illustrative IDF a=2720, b=15, c=0.8).
+
+---
+
+### 13. "Did AI build this? Then what was your role?"
+Answer openly. Never hide it, and never apologise for it. Aim for about 45 seconds.
+
+> "Yes, I used an AI coding assistant to write most of the code, the same way I use it every day as a data engineer. My job was the engineering: deciding what to build, judging whether the results were physically right, and catching the problems.
+>
+> Three concrete examples from this project:
+> 1. **Choosing the problem and the validation.** I picked Malpasset because it has real measured data, and I checked the model against the 1964 physical model gauges and the transformer timings. A model that runs without errors can still be wrong.
+> 2. **Catching a bad result.** The permeable-pavement LID in the test model gave a 24% continuity error. The code ran fine and the numbers looked plausible, but a 24% mass error is not acceptable. I traced it to the LID layer definition and replaced it.
+> 3. **Interpreting the results.** For example, that friction changes the arrival time rather than the peak, and that LID helps frequent storms more than extreme ones. Those are the findings a client pays for.
+>
+> AI makes writing code cheap. Knowing what is physically right and what a client needs is still the engineer's job. That's also why I made sure I can explain every line, and I'm happy to walk through any file now."
+
+Things to remember:
+- **Show you understand it.** Offer to open any file (e.g. `chi_demo/storms.py`) and explain it. Spend the 5 evenings reading every module so you really can.
+- **Say how you check AI output.** Run everything, add tests (16 pytest tests), compare against benchmarks, check mass balance, and question any number that looks "too clean".
+- **Tie it to CHI.** "Their clients will use AI too. Someone who can check AI-generated models and scripts, and explain them in support tickets and training, is useful to CHI."
+- **Avoid two traps.** Don't say "I did it all myself". Don't say "the AI did everything". Both damage trust.
