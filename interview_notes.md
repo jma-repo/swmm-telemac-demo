@@ -170,3 +170,36 @@ Things to remember:
 - **Numerics:** finite volume (HLLC) with a variable time step at Courant 0.9. It is robust for
   thin sheet flow and wetting and drying. Manning n = 0.025. Outlet: water level prescribed just
   below the ground, so it behaves as a free fall.
+
+---
+
+### 15. "Quasi-2D (PCSWMM 2D) or full 2D (TELEMAC): which is more accurate?"
+It depends on the question.
+- For slow urban flooding dominated by ponding, both give similar depths. Accuracy is then limited by the DEM, how buildings are represented, inlet capacity and rainfall, not by the equations.
+- For flow dominated by momentum, a full shallow-water solver is clearly more accurate. Examples: dam breaks, steep overland flow, flow around structures, rivers and coasts. Quasi-2D loses momentum at every junction.
+- Evidence from this repo:
+  - Malpasset reaches about 20 m/s, and peak levels match the physical model with an RMSE of 3.4 m.
+  - Changing friction by ±20% shifts arrival time by about ±10%, but moves peak levels by less than 1 m.
+  - On the SWMM catchment, 1.2 ha floods deeper than 10 cm with the pipes modelled, against 3.45 ha without them. How the pipe network is represented matters more than which surface solver is used.
+- The best answer is both: SWMM for the pipes, TELEMAC for the surface, coupled two-way.
+
+### 16. "Is HEC-RAS 2D quasi-2D or true 2D?"
+- HEC-RAS 2D (version 5.0 onwards) is **true 2D**. It is a finite-volume solver on a 2D mesh and uses subgrid terrain, so each cell carries detailed elevation-area-volume tables.
+- It offers two equation sets:
+  - **Diffusion Wave**, the default. It drops the inertia terms, so it is simplified physics, but still true 2D.
+  - **Full Shallow Water / Saint-Venant** (SWE-ELM, and SWE-EM from version 6). For a dam break, use the full equations, because the moving front is driven by inertia.
+- Before version 5, HEC-RAS was 1D only. The usual dam-break workflow then was 1D reaches plus storage areas.
+
+### 17. "Why is your 1D→2D coupling only one-way?"
+- **What it does now:** SWMM runs first, and its manhole overflow hydrographs are fed to TELEMAC as point sources. Volume is conserved (16,305 → 16,302 m³).
+- **Why one-way:** two-way coupling needs both engines advancing in lockstep and exchanging flows every few seconds:
+  - pyswmm can step SWMM, and TelApy (TELEMAC's Python API) can step TELEMAC.
+  - Q = C·A·√(2gΔH) must be evaluated at each manhole using the pipe head and the surface level.
+  - The exchange must be damped so it doesn't oscillate.
+  - Mass balance has to close across both models.
+  - That was too much for five evenings, so I documented it as the next step.
+- **What one-way misses:**
+  - Street water cannot drain back into inlets downstream where the pipes have spare capacity, so it overestimates surface flooding there.
+  - Surface depth does not push back on the manhole head.
+  - The SWMM run assumes overflow is lost (ALLOW_PONDING = NO).
+- **This is exactly what PCSWMM + TELEMAC integration solves.**
