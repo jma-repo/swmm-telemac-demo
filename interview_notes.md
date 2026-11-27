@@ -1,0 +1,133 @@
+# Interview notes: 12 likely questions with short answers
+
+### 1. What are the shallow water equations, and when do they apply?
+Depth-averaged mass and momentum conservation (the Saint-Venant equations in 2D). The unknowns
+are depth `h` and depth-averaged velocity `(u, v)`:
+- mass: `∂h/∂t + ∂(hu)/∂x + ∂(hv)/∂y = sources` (rain, manhole inflow)
+- momentum: `∂(hu)/∂t + advection = −g h ∂η/∂x − bed friction + turbulent diffusion (+ wind, Coriolis)`
+
+Assumptions: horizontal scale much larger than depth, hydrostatic pressure, small vertical
+velocities, and velocity roughly uniform over depth. They work for floodplains, rivers, estuaries
+and dam breaks. They do not work for strongly 3D flow, such as stratified flow, flow right at a
+structure, or a strongly curved free surface.
+
+### 2. Finite element vs. finite volume vs. quasi-2D?
+- **Finite element** (TELEMAC's classic kernel). The solution is approximated by basis functions on
+  triangles, and the equations hold in a weighted-average sense. It is semi-implicit, using a
+  wave-equation formulation, so it is efficient with large time steps. In my run, wetting and
+  drying used NERD advection, which is edge-based and keeps depths positive.
+- **Finite volume** (also in TELEMAC: HLLC, WAF, kinetic). Fluxes are balanced across cell
+  faces, so it is conservative by construction. It captures shocks and hydraulic jumps very well.
+  It is explicit, so the Courant number must stay below 1.
+- **Quasi-2D** (classic PCSWMM 2D). Surface cells are linked by 1D SWMM conduits. It is fast and
+  familiar, but momentum is not carried across the 2D field, so it is weaker for high-velocity or
+  strongly 2D flow.
+
+### 3. How do you choose mesh resolution and time step?
+- Resolve what controls the flow: channel width (at least 3–5 elements across), embankments and
+  roads as breaklines, and buildings if they are modelled. Refine where gradients are large, such
+  as the gorge in Malpasset, and coarsen on the floodplain.
+- Run a mesh-convergence check: halve the element size and confirm the peaks change by less than
+  your tolerance.
+- The time step follows from the Courant number. Explicit FV can use the
+  `DESIRED COURANT NUMBER` option for an adaptive step. The Malpasset case uses a fixed dt = 0.5 s.
+
+### 4. What is the Courant number, and what is it for Malpasset?
+`C = (|u| + √(gh)) · Δt / Δx`. It is how many cells a wave crosses in one time step. Near the dam,
+`h ≈ 50 m`, so `√(gh) ≈ 22 m/s`, and `|u|` is up to 20–30 m/s. With Δx ≈ 50–100 m and Δt = 0.5 s,
+C ≈ 0.25–0.5. Explicit schemes need C < 1 for stability. TELEMAC's semi-implicit FE scheme can go
+higher, but accuracy still falls off for very large C.
+
+### 5. Why Malpasset? What is the validation data?
+It is a real dam-break with a unique data set, and a standard benchmark, for example in the
+CADAM project. The dam was an arch dam on the Reyran, upstream of Fréjus in France. It failed on
+2 December 1959. About 50 million m³ was released and more than 400 people died. The wave reached
+Fréjus in about 20 minutes. The data are:
+- a police survey of maximum water levels
+- the shut-down times of three electric transformers, which give the wave arrival times
+- a 1:400 physical model built by EDF in 1964, gauges P6–P14
+
+My run gives an RMSE of 3.4 m on the peak levels. Travel time is −6 % (A→B) and −9 % (A→C). Mass
+is conserved to machine precision. The TELEMAC validation doc itself notes that gauge differences
+partly come from the physical model and topography, not only the solver. My largest gap is at P9.
+
+### 6. Manning vs. Strickler?
+They are the same law, written two ways: `K = 1/n`. Strickler K = 30 m^(1/3)/s, the Malpasset
+value, is Manning n ≈ 0.033. In TELEMAC, `LAW OF BOTTOM FRICTION = 3` is Strickler and 4 is
+Manning. Friction is the main calibration knob on a floodplain. In my ±20 % sensitivity run, peak
+levels moved by less than 1 m, but arrival time at P14 moved by about ±10 % (21–26 min).
+Friction mostly controls timing, not peak height, in this confined dam-break.
+
+### 7. What does a Chicago storm assume?
+- Every duration inside the storm is as intense as the IDF curve says. The worst 5, 15 and 60 min
+  windows are all nested around one peak.
+- The peak position `r` (here 0.4) is a choice.
+
+This makes it conservative, and it is built for sizing pipes. It is not a realistic single event,
+and the result is sensitive to time step and duration. Areal reduction is ignored. The total
+volume equals the IDF depth for the full duration. My test checks this to 1e-9.
+
+Climate uplift here is a simple scaling of intensity. Real practice uses updated IDF curves, such
+as the ECCC/MTO IDF tool or local studies. For Guelph, the source is the ECCC Engineering Climate
+Datasets.
+
+### 8. What are the limits of LID modelling in SWMM?
+- LIDs are lumped. Each subcatchment gets "n units of area A", not real placement.
+- Results depend on parameters that are rarely measured: seepage into native soil, clogging,
+  initial saturation.
+- They do well for frequent storms. In my results, flooding drops 72 % at 2-yr but only 15 % at
+  100-yr +30 %, because storage fills up and then overflows.
+- Long-term performance (clogging, maintenance) needs continuous simulation, not one design storm.
+
+When I first used the test model's LID definition, the LID continuity error was 24 %. I traced it
+to the layer definition and replaced it.
+
+### 9. What is a continuity error, and what is acceptable?
+It is (inflow − outflow − change in storage) / inflow, reported separately for runoff and for
+routing. It shows numerical mass loss or gain. Many guides accept up to about 10 %, but I aim for
+under 1–2 %. My 18 runs are all under 0.06 %.
+
+High errors usually come from a large routing step with dynamic wave, very short or steep
+conduits, or LID and storage parameter problems. The fixes are a smaller time step, conduit
+lengthening, or correcting the inputs. TELEMAC reports the same thing as a relative volume
+error, 1.7 × 10⁻¹⁵ in my run.
+
+### 10. swmm-api vs. pyswmm?
+- **swmm-api** (Markus Pichler, TU Graz) works on files. It reads, edits and writes the .inp,
+  then parses the .rpt and .out files into pandas. It is ideal for building and batch-running
+  scenarios, which is what I used.
+- **pyswmm** (OWA) works at run time. It steps the SWMM engine, reads and sets values while the
+  simulation runs, and suits real-time control or custom coupling logic, for example a 1D/2D
+  exchange loop.
+
+Both use the same OWA SWMM 5.2 engine (`swmm-toolkit`). I'd combine them: swmm-api to build
+models, pyswmm for coupling and control.
+
+### 11. What are the limits of IronPython 2.7 for PCSWMM scripting?
+- Python 2.7 syntax: no f-strings, no type hints, `print` needs `from __future__`, and the
+  str/unicode differences apply.
+- No CPython C extensions, so no numpy, pandas or matplotlib. You use the standard library and
+  .NET classes instead.
+- The benefit is direct access to PCSWMM's .NET object model.
+
+So I keep heavy analysis in external CPython and use IronPython for in-GUI tasks: exports,
+batch edits, QA checks. My `pcswmm/` script follows that pattern, and its PCSWMM API calls are
+flagged to verify against CHI's docs.
+
+### 12. How would you help CHI's TELEMAC integration in your first months?
+- **Support:** learn the integration by reproducing official examples, Malpasset first, then
+  urban cases. Turn recurring support questions into tested scripts and short articles.
+- **Training:** produce animations and offline viewers for webinars and courses ("PCSWMM 2D
+  Modeling with TELEMAC").
+- **R&D/QA:** automated regression runs of benchmark cases on each release (mass balance,
+  validation metrics), and batch scenario tools for clients.
+
+This is my data-engineering background applied to hydraulics.
+
+---
+
+### Bonus: numbers to know
+- Malpasset run: 13,541 nodes, 26,000 triangles, dt 0.5 s, 8,000 steps, 35 s on 4 cores.
+- Initial volume 96.75 Mm³. That is the reservoir plus the part of the sea inside the domain, so it is larger than the ~50 Mm³ released.
+- SWMM: EPA Example 1, 8 subcatchments (~29 ha), 13 junctions, 1 outfall, dynamic wave, 5 s step.
+- 100-yr +0 % storm: 120 mm in 3 h, 5-min peak 248 mm/h (illustrative IDF a=2720, b=15, c=0.8).
