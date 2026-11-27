@@ -203,3 +203,21 @@ It depends on the question.
   - Surface depth does not push back on the manhole head.
   - The SWMM run assumes overflow is lost (ALLOW_PONDING = NO).
 - **This is exactly what PCSWMM + TELEMAC integration solves.**
+
+---
+
+### 18. "HEC-RAS and EPA SWMM are free. Why PCSWMM? Is PCSWMM's 1D–2D one-way?"
+- **PCSWMM 2D is two-way by design.**
+  - The 2D surface cells are SWMM junctions, linked by short conduits.
+  - Manhole-to-cell connections (orifices, weirs) are ordinary links in the same network.
+  - Pipes and surface are solved in one dynamic-wave solver, in the same time step.
+  - My demo is one-way only because SWMM and TELEMAC are separate engines. (Verify the details of CHI's SWMM–TELEMAC coupling with them.)
+- **HEC-RAS vs PCSWMM (different home turf):**
+  - HEC-RAS: rivers, floodplains, dam breaks; true 2D; widely accepted by FEMA and USACE.
+  - PCSWMM: urban storm and sewer networks, subcatchment hydrology, LID, real-time control, water quality, and pipes and surface coupled two-way.
+- **EPA SWMM 5 / openswmm v6 vs PCSWMM:**
+  - It is the same SWMM 5 engine, so 1D results should match.
+  - PCSWMM adds the workflow: GIS, 2D mesh generation, calibration and sensitivity tools, scenario management, design-storm and LID tools, scripting, support and training.
+  - openswmm v6 is still alpha.
+- **One-liner:** "The engine is free; the workflow isn't. What I scripted by hand in Python, PCSWMM has already turned into a product."
+- Don't put down the free tools: CHI is a major contributor to the SWMM community.
