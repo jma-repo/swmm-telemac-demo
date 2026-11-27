@@ -1,0 +1,54 @@
+////////////////////////////////////////////////////////////////////////
+/// 1-computation environment
+/// 1.1-initialization
+TITLE = 'MALPASSET DAM BREAK - CHI DEMO (NERD)'
+INITIAL CONDITIONS = 'SPECIAL'
+/// 1.1.1-input files
+GEOMETRY FILE = 'geo_malpasset-small.slf'
+FORTRAN FILE = 'user_fortran'
+BOUNDARY CONDITIONS FILE = 'geo_malpasset-small.cli'
+/// 1.2-output files
+/// 1.2.1-results files
+GRAPHIC PRINTOUT PERIOD = 40
+VARIABLES FOR GRAPHIC PRINTOUTS = 'U,V,H,S,B,TSAR'
+THRESHOLD TO DETECT SURGE ARRIVAL = 0.0001
+RESULTS FILE = 'r2d_malpasset_demo.slf'
+FORMATTED RESULTS FILE = 'rfo_malpasset-nerd.txt'
+FORMATTED RESULTS FILE 1 = 'mass.txt'
+/// 1.2.2-listing
+LISTING PRINTOUT PERIOD = 400
+MASS-BALANCE = True
+////////////////////////////////////////////////////////////////////////
+/// 2-hydro
+/// 2.1-physical parameters hydro
+/// 2.1.1-friction
+LAW OF BOTTOM FRICTION = 3
+FRICTION COEFFICIENT = 30.0
+/// 2.2-numerical parameters hydro
+TREATMENT OF THE LINEAR SYSTEM = 2
+////////////////////////////////////////////////////////////////////////
+/// 3-general parameters
+/// 3.1-time
+TIME STEP = 0.5
+NUMBER OF TIME STEPS = 8000
+////////////////////////////////////////////////////////////////////////
+/// 4-numerical parameters
+/// 4.1-solver info
+SOLVER = 1
+SOLVER ACCURACY = 1e-08
+MAXIMUM NUMBER OF ITERATIONS FOR SOLVER = 200
+CONTINUITY CORRECTION = True
+/// 4.2-advection info
+TYPE OF ADVECTION = 14;5
+SUPG OPTION = 0;0
+MAXIMUM NUMBER OF ITERATIONS FOR ADVECTION SCHEMES = 50
+MASS-LUMPING ON H = 1.0
+////////////////////////////////////////////////////////////////////////
+/// 5-turbulence
+VELOCITY DIFFUSIVITY = 1.0
+TURBULENCE MODEL = 1
+////////////////////////////////////////////////////////////////////////
+/// 6-tidal flats info
+TIDAL FLATS = True
+OPTION FOR THE TREATMENT OF TIDAL FLATS = 1
+TREATMENT OF NEGATIVE DEPTHS = 2

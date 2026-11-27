@@ -1,0 +1,503 @@
+
+
+Loading configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   ___      __              _              
+  / _ \    /_ |            | |             
+ | (_) |    | | ______   __| |  ___ __   __
+  \__, |    | ||______| / _` | / _ \\ \ / /
+    / /  _  | |        | (_| ||  __/ \ V / 
+   /_/  (_) |_|         \__,_| \___|  \_/  
+                                           
+                                           
+
+
+Running your CAS file(s) for:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    +> root:    /opt/telemac/v9.1.2
+    +> build:   /opt/telemac/v9.1.2/builds/HEAD_gfortran_release
+    +> modules: bief / damocles / gaia / gretel
+                hermes  / khione  / nestor  / parallel
+                partel  / special  / stbtel  / telemac2d
+                tomawac / waqtel
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+... processing the steering file
+  ~> Checking keyword/rubrique coherence
+
+... checking parallelisation
+
+... handling temporary directories
+         copying: t2d_malpasset_demo_K36.cas -> /home/user/swmm-telemac-demo/data/telemac/malpasset/t2d_malpasset_demo_K36.cas_2026-11-27-19h13min43s/T2DCAS
+         copying: telemac2d.dico -> /home/user/swmm-telemac-demo/data/telemac/malpasset/t2d_malpasset_demo_K36.cas_2026-11-27-19h13min43s/T2DDICO
+         copying: geo_malpasset-small.slf -> /home/user/swmm-telemac-demo/data/telemac/malpasset/t2d_malpasset_demo_K36.cas_2026-11-27-19h13min43s/T2DGEO
+         copying: geo_malpasset-small.cli -> /home/user/swmm-telemac-demo/data/telemac/malpasset/t2d_malpasset_demo_K36.cas_2026-11-27-19h13min43s/T2DCLI
+
+... partitioning base files (geo, conlim, sections, zones and weirs)
+     +> /opt/telemac/v9.1.2/builds/HEAD_gfortran_release/bin/partel < partel_T2DGEO.par >> partel_T2DGEO.log
+STOP 0
+
+... splitting / copying other input files
+
+... checking the executable
+  ~> Compiling Fortran files
+         compiling: distan.f ... completed
+         compiling: elapse.f ... completed
+         compiling: user_condin_h.f ... completed
+         compiling: user_utimp_telemac2d.f ... completed
+         created: libuser_fortran.so
+
+
+Running your simulation(s) :
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+
+In /home/user/swmm-telemac-demo/data/telemac/malpasset/t2d_malpasset_demo_K36.cas_2026-11-27-19h13min43s:
+mpiexec -n 4 /home/user/swmm-telemac-demo/data/telemac/malpasset/t2d_malpasset_demo_K36.cas_2026-11-27-19h13min43s/telemac2d
+
+
+ MASTER PROCESSOR NUMBER            0  OF THE GROUP OF            4
+ EXECUTABLE FILE: /home/user/swmm-telemac-demo/data/telemac/malpasset/t2d_malpasset_demo_K36.cas_2026-11-27-19h13min43s/A.EXE
+ LISTING OF TELEMAC2D------------------------------------------------------------------------------
+
+                TTTTT  EEEEE  L      EEEEE  M   M  AAAAA  CCCCC
+                  T    E      L      E      MM MM  A   A  C
+                  T    EEE    L      EEE    M M M  AAAAA  C
+                  T    E      L      E      M   M  A   A  C
+                  T    EEEEE  LLLLL  EEEEE  M   M  A   A  CCCCC
+
+                        2D    VERSION 9.1    FORTRAN 2003
+
+                        ~^~^~^~^~^~^~^~^~^~^~^^~^~^~^~^~^~
+                          ~                            ~
+                               \   '    o      '
+                               /\ o       \  o
+                             >=)'>    '   /\ '
+                               \/   \   >=)'>        ~
+                               /    /\    \/
+                        ~         >=)'>   /     .
+                                    \/                   )
+                                    /                   (
+                                          ~          )   )
+                          }     ~              (    (   (
+                         {                      )    )   )
+                          }  }         .       (    (   (
+                         {  {               /^^^^^^^^^^^^
+                        ^^^^^^^^^\         /
+                                  ^^^^^^^^^
+
+ DIFFERENT NUMBER OF PARALLEL PROCESSORS:
+ DECLARED BEFORE (CASE OF COUPLING ?):           4
+ TELEMAC-2D :           0
+ VALUE            4  IS KEPT
+
+                   ********************************************
+                   *               LECDON:                    *
+                   *        AFTER CALLING DAMOCLES            *
+                   *        CHECKING OF DATA  READ            *
+                   *         IN THE STEERING FILE             *
+                   ********************************************
+
+ EXITING LECDON. NAME OF THE STUDY:
+ MALPASSET DAM BREAK - CHI DEMO (NERD)
+
+ OPENING FILES FOR TELEMAC2D
+ OPENING: T2DGEO-geo_malpasset-small.slf
+ OPENING: T2DCLI-geo_malpasset-small.cli
+ OPENING: T2DRES-r2d_malpasset_demo_K36.slf
+ OPENING: T2DRFO-rfo_malpasset-nerd.txt
+ OPENING: T2DRF1-mass.txt
+
+                          *****************************
+                          *    MEMORY ORGANIZATION    *
+                          *****************************
+
+ READ_MESH_INFO: TITLE= TELEMAC 2D : RUPTURE DE BARRAGE SUR FOND SEC$                          S
+            NUMBER OF ELEMENTS:     6666
+            NUMBER OF POINTS:     3474
+
+            TYPE OF ELEMENT: TRIANGLE
+            TYPE OF BND ELEMENT: POINT
+
+            SINGLE PRECISION FORMAT (R4)
+
+ MXPTEL (BIEF) : MAXIMUM NUMBER OF ELEMENTS AROUND A POINT:   9
+                 MAXIMUM NUMBER OF POINTS AROUND A POINT:  10
+ (GLOBAL MESH)
+ SEGBOR (BIEF) : NUMBER OF BOUNDARY SEGMENTS =    280
+ INCLUDING THOSE DUE TO DOMAIN DECOMPOSITION
+ USER_CORRXY (BIEF):NO MODIFICATION OF COORDINATES
+
+ MESH: MESH   ALLOCATED
+
+                     *************************************
+                     *    END OF MEMORY ORGANIZATION:    *
+                     *************************************
+
+ INITIALIZING TELEMAC2D FOR
+ INBIEF (BIEF): NOT A VECTOR MACHINE (ACCORDING TO YOUR DATA)
+ STRCHE (BIEF): NO MODIFICATION OF FRICTION
+
+ NUMBER OF LIQUID BOUNDARIES:           0
+
+ USER_CORFON (TELEMAC2D): NO MODIFICATION OF BOTTOM
+
+ CORFON (TELEMAC2D): NO BOTTOM SMOOTHINGS
+
+================================================================================
+ ITERATION        0    TIME:   0.0000 S
+
+ SOURCE POINT            1 PUT ON POINT
+   5559.1215820312500       AND    4396.5791015625000
+ LOCATED AT    9.7419610383388839       METRES
+
+ SOURCE POINT            2 PUT ON POINT
+   11886.047851562500       AND    3223.1813964843750
+ LOCATED AT    30.230778034154650       METRES
+
+ SOURCE POINT            3 PUT ON POINT
+   12986.792968750000       AND    2696.2768554687500
+ LOCATED AT    13.721788500011700       METRES
+
+ SOURCE POINT            4 PUT ON POINT
+   11886.047851562500       AND    3223.1813964843750
+ LOCATED AT    30.230778034154650       METRES
+
+ SOURCE POINT            5 PUT ON POINT
+   12986.792968750000       AND    2696.2768554687500
+ LOCATED AT    13.721788500011700       METRES
+
+ SOURCE POINT            6 PUT ON POINT
+   4946.6362304687500       AND    4287.7373046875000
+ LOCATED AT    1.3140501223603753       METRES
+
+ SOURCE POINT            7 PUT ON POINT
+   5717.9345703125000       AND    4408.7822265625000
+ LOCATED AT    2.0123998581511859       METRES
+
+ SOURCE POINT            8 PUT ON POINT
+   6780.3344726562500       AND    3866.5400390625000
+ LOCATED AT    5.8743515671352879       METRES
+
+ SOURCE POINT            9 PUT ON POINT
+   7123.4394531250000       AND    3166.3840332031250
+ LOCATED AT    6.3260046573785189       METRES
+
+ SOURCE POINT           10 PUT ON POINT
+   8595.2988281250000       AND    3438.3886718750000
+ LOCATED AT    11.284068761962905       METRES
+
+ SOURCE POINT           11 PUT ON POINT
+   9672.5000000000000       AND    3094.3134765625000
+ LOCATED AT    9.4334959416028177       METRES
+
+ SOURCE POINT           12 PUT ON POINT
+   10937.256835937500       AND    3042.2675781250000
+ LOCATED AT    2.4576221234701685       METRES
+
+ SOURCE POINT           13 PUT ON POINT
+   11740.498046875000       AND    2819.3618164062500
+ LOCATED AT    18.969163321402156       METRES
+
+ SOURCE POINT           14 PUT ON POINT
+   12746.734375000000       AND    2505.7539062500000
+ LOCATED AT    31.528482064229067       METRES
+
+ TELEMAC2D INITIALIZED
+
+================================================================================
+ ITERATION      400    TIME:  3 MN  20.0000 S   (      200.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  11 ITERATIONS
+ GRACJG (BIEF) :       17 ITERATIONS, RELATIVE PRECISION:   0.5298258E-08
+ POSITIVE DEPTHS OBTAINED IN    11 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.9675488E+08 M3
+     RELATIVE ERROR IN VOLUME AT T =        200.0     S :   -0.9240564E-15
+
+================================================================================
+ ITERATION      800    TIME:  6 MN  40.0000 S   (      400.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  15 ITERATIONS
+ GRACJG (BIEF) :       16 ITERATIONS, RELATIVE PRECISION:   0.6996216E-08
+ POSITIVE DEPTHS OBTAINED IN    15 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.9675488E+08 M3
+     RELATIVE ERROR IN VOLUME AT T =        400.0     S :   -0.3080188E-15
+
+================================================================================
+ ITERATION     1200    TIME: 10 MN   0.0000 S   (      600.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  12 ITERATIONS
+ GRACJG (BIEF) :       15 ITERATIONS, RELATIVE PRECISION:   0.4585661E-08
+ POSITIVE DEPTHS OBTAINED IN    14 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.9675488E+08 M3
+     RELATIVE ERROR IN VOLUME AT T =        600.0     S :    0.3080188E-15
+
+================================================================================
+ ITERATION     1600    TIME: 13 MN  20.0000 S   (      800.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  13 ITERATIONS
+ GRACJG (BIEF) :       13 ITERATIONS, RELATIVE PRECISION:   0.9456515E-08
+ POSITIVE DEPTHS OBTAINED IN    13 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.9675488E+08 M3
+     RELATIVE ERROR IN VOLUME AT T =        800.0     S :    0.7700470E-15
+
+================================================================================
+ ITERATION     2000    TIME: 16 MN  40.0000 S   (     1000.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  16 ITERATIONS
+ GRACJG (BIEF) :       13 ITERATIONS, RELATIVE PRECISION:   0.3810804E-08
+ POSITIVE DEPTHS OBTAINED IN    16 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.9675488E+08 M3
+     RELATIVE ERROR IN VOLUME AT T =        1000.     S :   -0.1232075E-14
+
+================================================================================
+ ITERATION     2400    TIME: 20 MN   0.0000 S   (     1200.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  14 ITERATIONS
+ GRACJG (BIEF) :       12 ITERATIONS, RELATIVE PRECISION:   0.4109910E-08
+ POSITIVE DEPTHS OBTAINED IN    14 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.9675488E+08 M3
+     RELATIVE ERROR IN VOLUME AT T =        1200.     S :   -0.9240564E-15
+
+================================================================================
+ ITERATION     2800    TIME: 23 MN  20.0000 S   (     1400.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  14 ITERATIONS
+ GRACJG (BIEF) :       12 ITERATIONS, RELATIVE PRECISION:   0.4398519E-08
+ POSITIVE DEPTHS OBTAINED IN    14 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.9675488E+08 M3
+     RELATIVE ERROR IN VOLUME AT T =        1400.     S :   -0.1232075E-14
+
+================================================================================
+ ITERATION     3200    TIME: 26 MN  40.0000 S   (     1600.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  15 ITERATIONS
+ GRACJG (BIEF) :       11 ITERATIONS, RELATIVE PRECISION:   0.5957505E-08
+ POSITIVE DEPTHS OBTAINED IN    16 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.9675488E+08 M3
+     RELATIVE ERROR IN VOLUME AT T =        1600.     S :     0.000000
+
+================================================================================
+ ITERATION     3600    TIME: 30 MN   0.0000 S   (     1800.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  14 ITERATIONS
+ GRACJG (BIEF) :       11 ITERATIONS, RELATIVE PRECISION:   0.6532749E-08
+ POSITIVE DEPTHS OBTAINED IN    16 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.9675488E+08 M3
+     RELATIVE ERROR IN VOLUME AT T =        1800.     S :    0.3080188E-15
+
+================================================================================
+ ITERATION     4000    TIME: 33 MN  20.0000 S   (     2000.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  17 ITERATIONS
+ GRACJG (BIEF) :       11 ITERATIONS, RELATIVE PRECISION:   0.3792466E-08
+ POSITIVE DEPTHS OBTAINED IN    17 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.9675488E+08 M3
+     RELATIVE ERROR IN VOLUME AT T =        2000.     S :    0.2002122E-14
+
+================================================================================
+ ITERATION     4400    TIME: 36 MN  40.0000 S   (     2200.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  18 ITERATIONS
+ GRACJG (BIEF) :       11 ITERATIONS, RELATIVE PRECISION:   0.4061095E-08
+ POSITIVE DEPTHS OBTAINED IN    18 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.9675488E+08 M3
+     RELATIVE ERROR IN VOLUME AT T =        2200.     S :   -0.2772169E-14
+
+================================================================================
+ ITERATION     4800    TIME: 40 MN   0.0000 S   (     2400.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  19 ITERATIONS
+ GRACJG (BIEF) :        8 ITERATIONS, RELATIVE PRECISION:   0.7782033E-08
+ POSITIVE DEPTHS OBTAINED IN    19 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.9675488E+08 M3
+     RELATIVE ERROR IN VOLUME AT T =        2400.     S :    0.2002122E-14
+
+================================================================================
+ ITERATION     5200    TIME: 43 MN  20.0000 S   (     2600.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  17 ITERATIONS
+ GRACJG (BIEF) :        8 ITERATIONS, RELATIVE PRECISION:   0.9632423E-08
+ POSITIVE DEPTHS OBTAINED IN    17 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.9675488E+08 M3
+     RELATIVE ERROR IN VOLUME AT T =        2600.     S :   -0.4620282E-15
+
+================================================================================
+ ITERATION     5600    TIME: 46 MN  40.0000 S   (     2800.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  19 ITERATIONS
+ GRACJG (BIEF) :        8 ITERATIONS, RELATIVE PRECISION:   0.6202310E-08
+ POSITIVE DEPTHS OBTAINED IN    19 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.9675488E+08 M3
+     RELATIVE ERROR IN VOLUME AT T =        2800.     S :    0.9240564E-15
+
+================================================================================
+ ITERATION     6000    TIME: 50 MN   0.0000 S   (     3000.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  20 ITERATIONS
+ GRACJG (BIEF) :        7 ITERATIONS, RELATIVE PRECISION:   0.9745581E-08
+ POSITIVE DEPTHS OBTAINED IN    20 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.9675488E+08 M3
+     RELATIVE ERROR IN VOLUME AT T =        3000.     S :    0.2464150E-14
+
+================================================================================
+ ITERATION     6400    TIME: 53 MN  20.0000 S   (     3200.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  24 ITERATIONS
+ GRACJG (BIEF) :        7 ITERATIONS, RELATIVE PRECISION:   0.7822183E-08
+ POSITIVE DEPTHS OBTAINED IN    20 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.9675488E+08 M3
+     RELATIVE ERROR IN VOLUME AT T =        3200.     S :   -0.1694103E-14
+
+================================================================================
+ ITERATION     6800    TIME: 56 MN  40.0000 S   (     3400.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  17 ITERATIONS
+ GRACJG (BIEF) :        8 ITERATIONS, RELATIVE PRECISION:   0.7214851E-08
+ POSITIVE DEPTHS OBTAINED IN    17 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.9675488E+08 M3
+     RELATIVE ERROR IN VOLUME AT T =        3400.     S :    0.2310141E-14
+
+================================================================================
+ ITERATION     7200    TIME:  1 H  0 MIN   0.0000 S   (     3600.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  20 ITERATIONS
+ GRACJG (BIEF) :        7 ITERATIONS, RELATIVE PRECISION:   0.8414501E-08
+ POSITIVE DEPTHS OBTAINED IN    20 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.9675488E+08 M3
+     RELATIVE ERROR IN VOLUME AT T =        3600.     S :   -0.5236320E-14
+
+================================================================================
+ ITERATION     7600    TIME:  1 H  3 MIN  20.0000 S   (     3800.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  18 ITERATIONS
+ GRACJG (BIEF) :        6 ITERATIONS, RELATIVE PRECISION:   0.4987629E-08
+ POSITIVE DEPTHS OBTAINED IN    18 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.9675488E+08 M3
+     RELATIVE ERROR IN VOLUME AT T =        3800.     S :   -0.1078066E-14
+
+================================================================================
+ ITERATION     8000    TIME:  1 H  6 MIN  40.0000 S   (     4000.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  18 ITERATIONS
+ GRACJG (BIEF) :        6 ITERATIONS, RELATIVE PRECISION:   0.5941828E-08
+ POSITIVE DEPTHS OBTAINED IN    18 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.9675488E+08 M3
+     RELATIVE ERROR IN VOLUME AT T =        4000.     S :   -0.3080188E-14
+--------------------------------------------------------------------------------
+                   FINAL BALANCE OF WATER VOLUME
+
+     RELATIVE ERROR CUMULATED ON VOLUME:   -0.3080188E-14
+
+     INITIAL VOLUME              :    0.9675488E+08 M3
+     FINAL VOLUME                :    0.9675488E+08 M3
+     TOTAL VOLUME LOST             :   -0.2980232E-06 M3
+
+ END OF TIME LOOP
+
+ EXITING MPI
+
+Note: The following floating-point exceptions are signalling: IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
+STOP 0
+Note: The following floating-point exceptions are signalling: IEEE_UNDERFLOW_FLAG IEEE_DENORMAL                     *************************************
+STOP 0
+Note: The following floating-point exceptions are signalling: IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
+STOP 0
+
+                     *    END OF MEMORY ORGANIZATION:    *Note: The following floating-point exceptions are signalling: IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
+STOP 0
+
+                     *************************************
+
+ CORRECT END OF RUN
+
+ ELAPSE TIME :
+                             30  SECONDS
+... merging separated result files
+
+     collecting: T2DRES
+     +> /opt/telemac/v9.1.2/builds/HEAD_gfortran_release/bin/gretel < gretel_T2DRES.par >> gretel_T2DRES.log
+Note: The following floating-point exceptions are signalling: IEEE_DENORMAL
+STOP 0
+... handling result files
+
+        moving: r2d_malpasset_demo_K36.slf
+        moving: rfo_malpasset-nerd.txt
+        moving: mass.txt
+... deleting working dir
+
+
+
+My work is done
+
+

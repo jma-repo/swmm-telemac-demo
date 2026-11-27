@@ -1,0 +1,9 @@
+{
+  "cas": "/home/user/swmm-telemac-demo/data/telemac/malpasset/t2d_malpasset_demo_K24.cas",
+  "ncores": 4,
+  "runtime_s": 35.9,
+  "initial_volume_m3": 96754880.0,
+  "final_volume_m3": 96754880.0,
+  "relative_error_cumulated": 3.696226e-15,
+  "correct_end": true
+}
