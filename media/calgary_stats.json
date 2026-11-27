@@ -1,0 +1,18 @@
+{
+  "flooded_land_km2": 6.24,
+  "max_depth_m": 9.77,
+  "peak_time": "2013-06-21 15:30:00",
+  "model_peak_q_05BH004_m3s": 1832,
+  "obs_daily_peak_q_05BH004_m3s": 1750.0,
+  "obs_instant_peak_q_05BH004_m3s": 1840.0,
+  "model_stage_rise_m": 4.15,
+  "obs_daily_stage_rise_m": 2.41,
+  "runtime_s": 3155.0,
+  "nodes": 38584,
+  "triangles": 76585,
+  "outlet_slope": 0.00181,
+  "initial_volume_m3": 6304583.0,
+  "final_volume_m3": 16996360.0,
+  "relative_error_cumulated": 1.569341e-13,
+  "correct_end": true
+}

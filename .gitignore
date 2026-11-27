@@ -15,3 +15,9 @@ data/telemac/urban/*.slf
 data/telemac/urban/*.cli
 data/telemac/urban/*_20??-*/
 data/telemac/urban/user_fortran-*/
+# Calgary 2013 (re-created by run_calgary.py --download / run_calgary.py)
+data/calgary/raw/*.tif
+data/calgary/case/*.slf
+data/calgary/case/*.cli
+data/calgary/case/*_20??-*/
+data/calgary/case/t2d_calgary.log

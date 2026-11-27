@@ -28,6 +28,8 @@ run_telemac.py              copies the official Malpasset case, edits the .cas w
 run_swmm_scenarios.py       3 storms x 3 uplifts x {no LID, LID} = 18 SWMM runs -> media/swmm_results.csv
 make_telemac_media.py       validation chart, 2D MP4/GIF, dashboard MP4, 3D MP4, HTML viewer, friction sensitivity
 make_swmm_media.py          flooding summary chart, animated network GIF/MP4
+run_calgary.py              Calgary June 2013: Copernicus DEM + WSC flows -> mesh, boundaries, TELEMAC run
+make_calgary_media.py       Calgary depth map, animation, validation at WSC 05BH004
 run_urban_2d.py             TELEMAC-2D on the SWMM catchment: 1D->2D (manhole overflow as sources) and rain-on-mesh
 make_urban_media.py         max-depth comparison map, side-by-side animation, flood statistics
 chi_demo/
@@ -38,6 +40,7 @@ chi_demo/
   telemac_plots.py          matplotlib tripcolor flood map, dashboard, validation vs physical model
   telemac_3d.py             PyVista terrain + water surface + camera orbit
   viewer_html.py            single-file offline HTML viewer (canvas, slider, hover, click-to-plot)
+  calgary.py                DEM mosaic/reprojection, river centre lines, channel burning, mesh, rating curve
   urban_mesh.py             mesh + synthetic DEM + curve numbers for EPA Example 1 (Triangle, TelemacFile)
   urban_plots.py            2D flood maps and animation for the SWMM catchment
   anim.py                   save a matplotlib animation as MP4/GIF
@@ -63,6 +66,17 @@ interview_notes.md          12 likely questions with short answers
 Peak levels change by less than 1 m at every gauge. Wave arrival at P14 shifts from 21 to 26 min
 (about ±10%). Friction mainly controls **timing**, not peak height, which matters for warning
 times (`media/telemac_sensitivity.png`).
+
+**Calgary, June 2013 (Bow + Elbow rivers)** (`run_calgary.py`): a real Canadian urban river flood on public, low-resolution data, to show the workflow works on a real place.
+- Terrain: Copernicus DEM GLO-30 (30 m DSM). River channels are burnt in along least-cost-path centre lines, because the DEM shows the water surface, not the bed.
+- Inflows: Water Survey of Canada daily means for 05BH008 (Bow below Bearspaw Dam, peak 1,710 m³/s) and 05BJ001 (Elbow below Glenmore Dam, 624 m³/s; the gauge record is partial on 21 June).
+- Outlet: water level from a Manning rating curve.
+- Model: 76,600 triangles, finite volumes, 6 simulated days in 53 min on 4 cores, volume error 1.6 × 10⁻¹³.
+- Check at Bow at Calgary (05BH004): modelled peak 1,832 m³/s vs 1,840 m³/s observed instantaneous peak.
+- Stage rise is over-predicted (4.2 m vs about 2.5 m observed), which is expected with a 30 m DSM (buildings and trees, no bathymetry) and a crude burnt channel. A real study needs LiDAR plus surveyed bathymetry.
+- Note: the 2013 flood was a rain-on-snowmelt event, not an ice jam.
+
+![Calgary 2013](media/calgary_maxdepth.png)
 
 **SWMM, EPA Example 1** (dynamic wave, illustrative IDF, see `config.yaml`):
 
@@ -96,6 +110,7 @@ reaching the outfall.
 
 ## Honest notes
 
+- **Data licences.** Copernicus DEM © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA. Hydrometric data from Environment and Climate Change Canada (Water Survey of Canada), Open Government Licence – Canada.
 - **IDF parameters are illustrative.** They were picked to look like southern Ontario values. For
   real Guelph work use the ECCC Engineering Climate Datasets (IDF files for the Guelph stations) or
   the City of Guelph design criteria.

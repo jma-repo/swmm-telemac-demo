@@ -1,0 +1,80 @@
+ LIQUID BOUNDARY: Q(1)          =   162.00208149280249
+ LIQUID BOUNDARY: Q(3)          =   751.50183837444320
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ TIME-STEP:   0.49006714032084481
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.1699640E+08 M3
+     FLUX BOUNDARY    1:     159.8256     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     FLUX BOUNDARY    2:    -913.8561     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     FLUX BOUNDARY    3:     738.4926     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     RELATIVE ERROR IN VOLUME AT T =       0.5184E+06 S :    0.7469565E-16
+
+================================================================================
+ ITERATION  1103264    TIME:    5 D 23 H 59 MN  58.9629 S   (   518398.9629 S)
+ LIQUID BOUNDARY: SL(2)         =   1018.1680031688574
+ LIQUID BOUNDARY: Q(1)          =   162.00072019484188
+ LIQUID BOUNDARY: Q(3)          =   751.50063607608433
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP
+ TIME-STEP:   0.49006747497929787
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.1699637E+08 M3
+     FLUX BOUNDARY    1:     159.8243     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     FLUX BOUNDARY    2:    -913.8536     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     FLUX BOUNDARY    3:     738.4914     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     RELATIVE ERROR IN VOLUME AT T =       0.5184E+06 S :    0.1408333E-14
+
+================================================================================
+ ITERATION  1103266    TIME:    6 D  0 H  0 MN   0.0000 S   (   518400.0000 S)
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME
+     VOLUME IN THE DOMAIN :   0.1699636E+08 M3
+     FLUX BOUNDARY    1:     159.8236     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     FLUX BOUNDARY    2:    -913.8523     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     FLUX BOUNDARY    3:     738.4908     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     RELATIVE ERROR IN VOLUME AT T =       0.5184E+06 S :   -0.1256252E-14
+--------------------------------------------------------------------------------
+                   FINAL BALANCE OF WATER VOLUME
+
+     RELATIVE ERROR CUMULATED ON VOLUME:    0.1569341E-12
+
+     INITIAL VOLUME              :     6304583.     M3
+     FINAL VOLUME                :    0.1699636E+08 M3
+     VOLUME THAT ENTERED THE DOMAIN:    0.1069178E+08 M3  ( IF <0 EXIT )
+     TOTAL VOLUME LOST             :    0.2667308E-05 M3
+
+ END OF TIME LOOP
+
+ EXITING MPI
+
+                     *************************************
+                     *    END OF MEMORY ORGANIZATION:    *
+                     *************************************
+
+ CORRECT END OF RUN
+
+STOP 0
+STOP 0
+STOP 0
+ ELAPSE TIME :
+                             52  MINUTES
+                             30  SECONDS
+STOP 0
+... merging separated result files
+
+     collecting: T2DRES
+     +> /opt/telemac/v9.1.2/builds/HEAD_gfortran_release/bin/gretel < gretel_T2DRES.par >> gretel_T2DRES.log
+STOP 0
+... handling result files
+
+        moving: r2d_calgary.slf
+... deleting working dir
+
+
+
+My work is done
+
+

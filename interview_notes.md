@@ -221,3 +221,17 @@ It depends on the question.
   - openswmm v6 is still alpha.
 - **One-liner:** "The engine is free; the workflow isn't. What I scripted by hand in Python, PCSWMM has already turned into a product."
 - Don't put down the free tools: CHI is a major contributor to the SWMM community.
+
+---
+
+### 19. "Calgary 2013: what caused it, and what does your model show?"
+- **Cause:** it was **not** an ice jam. Heavy rain (more than 200 mm in 2–3 days in the foothills) fell on snowpack and saturated ground in June 2013, so the Bow and Elbow rose together. Canada's well-known ice-jam flood is Fort McMurray in April 2020; ice is what TELEMAC's KHIONE module is for.
+- **Model:**
+  - Terrain: Copernicus GLO-30 DEM (30 m).
+  - Channels: burnt in along least-cost-path centre lines.
+  - Inflows: WSC daily means for the Bow below Bearspaw and the Elbow below Glenmore.
+  - Outlet: water level from a Manning rating curve.
+  - Size and speed: 76,600 triangles, finite volume, 6 days in 53 min on 4 cores.
+- **Check:** at Bow at Calgary (05BH004), the modelled peak is 1,832 m³/s against 1,840 m³/s observed.
+- **Weak point:** the stage rise is over-predicted, about 4.2 m against 2.5 m observed. The 30 m DSM includes buildings and trees and has no bathymetry, so the channel conveyance is too small.
+- **Point for CHI:** the same scripted workflow works on a real Canadian river with free data in an afternoon. A real study would swap in LiDAR, surveyed bathymetry, hourly inflows and calibrated roughness.
