@@ -30,6 +30,8 @@ make_telemac_media.py       validation chart, 2D MP4/GIF, dashboard MP4, 3D MP4,
 make_swmm_media.py          flooding summary chart, animated network GIF/MP4
 run_calgary.py              Calgary June 2013: Copernicus DEM + WSC flows -> mesh, boundaries, TELEMAC run
 make_calgary_media.py       Calgary depth map, animation, validation at WSC 05BH004
+run_coupled_2way.py         rain on the TELEMAC mesh + SWMM pipes, two-way coupled (TelApy + pyswmm)
+make_urban2way_media.py     compare Approach 1 (SWMM hydrology) and Approach 2 (rain on mesh)
 run_urban_2d.py             TELEMAC-2D on the SWMM catchment: 1D->2D (manhole overflow as sources) and rain-on-mesh
 make_urban_media.py         max-depth comparison map, side-by-side animation, flood statistics
 chi_demo/
@@ -43,6 +45,7 @@ chi_demo/
   viewer_html.py            single-file offline HTML viewer (canvas, slider, hover, click-to-plot)
   calgary.py                DEM mosaic/reprojection, river centre lines, channel burning, mesh, rating curve
   urban_mesh.py             mesh + synthetic DEM + curve numbers for EPA Example 1 (Triangle, TelemacFile)
+  coupling.py               inlet law, exchange nodes, ledger for the two-way coupling
   urban_plots.py            2D flood maps and animation for the SWMM catchment
   anim.py                   save a matplotlib animation as MP4/GIF
 pcswmm/export_max_depths.py IronPython-2.7-compatible PCSWMM script (stdlib only)
@@ -89,22 +92,24 @@ times (`media/telemac_sensitivity.png`).
 | 100-yr | 9,777 | 7,196 | −26% |
 | 100-yr +30% | 16,308 | 13,846 | −15% |
 
-**From 1D to 2D: TELEMAC-2D on the SWMM catchment** (`run_urban_2d.py`). The same 100-yr +30% storm, on 55,600 triangles (42 ha), finite volumes (HLLC):
+**1D–2D on the SWMM catchment, two approaches.** Same pipes, storm (100-yr +30%) and 28.7 ha catchment; TELEMAC-2D finite element, 43,000 triangles.
 
-| | 1D→2D: SWMM manhole overflow as point sources | Rain-on-mesh, no pipes (SCS CN losses) |
+| | Approach 1: SWMM hydrology + pipes → 2D (one-way) | Approach 2: rain on 2D mesh + SWMM pipes (two-way) |
 |---|---|---|
-| Water put on the surface | 16,305 m³ (= SWMM node flooding) | 44,668 m³ net rain |
-| Area deeper than 10 cm | 1.2 ha | 3.45 ha |
-| Max depth | 0.43 m | 0.64 m |
-| Runtime (4 cores, 4 h simulated) | 55 s | 81 s |
-| Relative volume error | 1.8 × 10⁻⁵ | 2 × 10⁻¹⁴ |
+| Water into pipes | 32,697 m³ | 8,056 m³ (through 13 manhole inlets) |
+| Pipe overflow to surface | 16,305 m³ | 2,107 m³ |
+| Peak outfall flow | 1.46 m³/s at 75 min | 1.02 m³/s at 81 min |
+| Area deeper than 10 cm | 1.11 ha | 1.84 ha |
+| Max depth | 0.41 m | 0.54 m |
+| Runtime | 75 s (3 cores) | 209 s (1 core + SWMM, exchange every 10 s) |
 
-![2D comparison](media/urban2d_maxdepth.png)
+![two approaches](media/urban2way_maxdepth.png)
 
-EPA Example 1 has no real terrain, so the ground is **synthetic**: a smooth surface through the manhole rim
-levels, with streets lowered 0.25 m along the pipe alignments. The coupling is **one-way**: street water
-cannot re-enter the pipes. The rain-on-mesh run uses the official `pluie` example's user Fortran (block
-hyetograph + spatial curve number) unchanged. The coupled run needs no Fortran.
+Approach 2 is coupled through TelApy (TELEMAC's Python API) and pyswmm. The exchanged volumes
+match SWMM's own report exactly (External Inflow, Flooding Loss). Why the results differ (inlet
+capture, curve-number timing, where water enters the pipes) is explained in `interview_notes.md`,
+Q20. Inputs and assumptions are in `docs/input_parameters.md`. The ground is **synthetic** (EPA
+Example 1 is not a real place).
 
 All 18 runs have routing and runoff continuity errors below 0.06%. Peak outfall flow levels off at
 about 1.3–1.5 m³/s because the trunk pipes are full. Extra rain floods at the manholes instead of

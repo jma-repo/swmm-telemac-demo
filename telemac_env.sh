@@ -11,3 +11,5 @@ export PYTHONUNBUFFERED=1
 if [ "$(id -u)" = "0" ]; then
   export OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
 fi
+# TelApy (TELEMAC Python API, built with: build_telemac.py -m telapy ...)
+export PYTHONPATH=$BUILD_DIR/lib:$PYTHONPATH

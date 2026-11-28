@@ -1,0 +1,14 @@
+{
+  "runtime_s": 208.6,
+  "to_pipes_m3": 8056.0,
+  "to_surface_m3": 2106.8,
+  "storm_depth_mm": 156.2,
+  "inlet": {
+    "weir_coef": 1.65,
+    "weir_length": 3.0,
+    "orifice_coef": 0.6,
+    "orifice_area": 0.5,
+    "max_fraction": 0.8,
+    "min_depth": 0.005
+  }
+}

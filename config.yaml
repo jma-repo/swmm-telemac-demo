@@ -91,3 +91,14 @@ calgary:
   case_dir: data/calgary/case
   start: "2013-06-19 00:00"            # local time (MDT); 1 day of base flow to fill the rivers
   end: "2013-06-25 00:00"
+
+# ------------- Approach 2: rain-on-mesh WITH pipes (two-way, TelApy+pyswmm) --
+urban2way:
+  case_dir: data/telemac/urban2way
+  exchange_dt_s: 10          # SWMM <-> TELEMAC exchange interval
+  exchange_radius_m: 6       # mesh nodes within this distance of a manhole exchange water
+  inlet:                     # per manhole (assumptions, see chi_demo/coupling.py)
+    weir_coef: 1.65
+    weir_length: 3.0         # m
+    orifice_coef: 0.6
+    orifice_area: 0.5        # m2

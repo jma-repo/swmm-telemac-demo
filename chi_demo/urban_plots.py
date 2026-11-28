@@ -73,24 +73,25 @@ def _tri_depth(res, h):
     return np.ma.masked_less(h[res.triangles].mean(axis=1), DRY)
 
 
-def max_depth_figure(runs, surf, conduits, stats, path):
+def max_depth_figure(runs, surf, conduits, stats, path, titles=TITLES, suptitle=None):
     fig, axes = plt.subplots(1, 2, figsize=(13, 6.6), dpi=150)
     for ax, (name, res) in zip(axes, runs.items()):
         pc = _base(ax, res, surf, conduits)
         pc.set_array(_tri_depth(res, res.depth.max(axis=0)))
         s = stats[name]
-        ax.set_title(f"{TITLES[name]}\n{s['area_over_10cm_ha']} ha deeper than 10 cm · "
+        ax.set_title(f"{titles[name]}\n{s['area_over_10cm_ha']} ha deeper than 10 cm · "
                      f"max {s['max_depth_m']} m", fontsize=10, loc="left")
     cb = fig.colorbar(pc, ax=axes, shrink=0.75, pad=0.02)
     cb.set_label("Maximum water depth (m)")
-    fig.suptitle("EPA SWMM Example 1 surface, 100-yr +30% Chicago storm, openTELEMAC-2D "
+    fig.suptitle(suptitle or "EPA SWMM Example 1 surface, 100-yr +30% Chicago storm, openTELEMAC-2D "
                  "(synthetic DEM from manhole rim levels)", fontsize=11, x=0.02, ha="left")
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
     print(f"  wrote {path}")
 
 
-def comparison_animation(runs, surf, conduits, paths, fps=12, step_s=60):
+def comparison_animation(runs, surf, conduits, paths, fps=12, step_s=60, titles=TITLES,
+                         headline="Same storm, two ways of modelling the surface"):
     """Both scenarios side by side on one clock."""
     t_end = min(r.times_s[-1] for r in runs.values())
     clock = np.arange(0, t_end + 1, step_s)
@@ -99,7 +100,7 @@ def comparison_animation(runs, surf, conduits, paths, fps=12, step_s=60):
     layers = {}
     for ax, (name, res) in zip(axes, runs.items()):
         layers[name] = _base(ax, res, surf, conduits)
-        ax.set_title(TITLES[name], fontsize=11, loc="left")
+        ax.set_title(titles[name], fontsize=11, loc="left")
     cax = fig.add_axes([0.915, 0.2, 0.015, 0.55])
     fig.colorbar(layers[name], cax=cax).set_label("Water depth (m)")
     title = fig.suptitle("", fontsize=13, x=0.01, ha="left", weight="bold")
@@ -109,7 +110,7 @@ def comparison_animation(runs, surf, conduits, paths, fps=12, step_s=60):
         for name, res in runs.items():
             k = max(np.searchsorted(res.times_s, t, side="right") - 1, 0)
             layers[name].set_array(_tri_depth(res, res.depth[k]))
-        title.set_text(f"Same storm, two ways of modelling the surface    t = {t / 60:.0f} min")
+        title.set_text(f"{headline}    t = {t / 60:.0f} min")
 
     save_animation(fig, update, len(clock), paths, fps=fps, dpi=100)
     plt.close(fig)

@@ -3,8 +3,9 @@
 EPA Example 1 has no real terrain: its map is schematic (map units, no CRS).
 So we build a SYNTHETIC but consistent surface:
 
-1. Scale the map to metres so the drawn pipe lengths match the modelled
-   conduit lengths (one factor for the whole map).
+1. Scale the map to metres so the drawn subcatchments have the same area
+   as SWMM's area attributes (one factor for the whole map), so rain on the
+   mesh and rain in SWMM fall on the same 28.7 ha.
 2. Ground level at each manhole = invert + max depth (the rim), in metres.
    A smooth thin-plate-spline surface passes through those rim levels.
 3. Streets follow the pipe alignments (pipes are usually under streets):
@@ -39,11 +40,21 @@ class UrbanSurface:
     triangles: np.ndarray    # (n_elem, 3) 0-based
     bottom: np.ndarray       # bed elevation (m)
     cn: np.ndarray           # SCS curve number per node
+    in_catchment: np.ndarray # bool per node: inside a SWMM subcatchment polygon
     boundary: np.ndarray     # boundary node indices, counter-clockwise
     outlet: np.ndarray       # bool per boundary node: free outflow
     manholes: dict           # name -> (x, y) in metres
     scale: float             # metres per map unit
     origin: tuple            # map-unit origin that became (0, 0)
+
+
+def map_scale_by_area(inp):
+    """Metres per map unit, so the drawn subcatchment polygons have the same
+    total area as SWMM's subcatchment area attributes (acres). This keeps the
+    rain volume identical when rain falls on the 2D mesh instead of SWMM."""
+    drawn = sum(shapely.make_valid(Polygon(p.polygon)).area for p in inp["POLYGONS"].values())
+    modelled = sum(sc.area for sc in inp["SUBCATCHMENTS"].values()) * 4046.86   # acres -> m2
+    return float(np.sqrt(modelled / drawn))
 
 
 def map_scale(inp):
@@ -57,7 +68,7 @@ def map_scale(inp):
 
 def build_surface(inp_path, max_area=12.0, street_halfwidth=4.0, street_depth=0.25):
     inp = SwmmInput.read_file(inp_path)
-    s = map_scale(inp)
+    s = map_scale_by_area(inp)     # rain volume on the mesh = rain volume in SWMM
     polys_map = {n: p.polygon for n, p in inp["POLYGONS"].items()}
     x0 = min(px for poly in polys_map.values() for px, _ in poly)
     y0 = min(py for poly in polys_map.values() for _, py in poly)
@@ -127,10 +138,12 @@ def build_surface(inp_path, max_area=12.0, street_halfwidth=4.0, street_depth=0.
 
     # --- curve number from subcatchment imperviousness ----------------------
     cn = np.full(len(x), 98 * 0.3 + 74 * 0.7)
+    in_catchment = np.zeros(len(x), bool)
     for name, poly in subs.items():
         imp = inp["SUBCATCHMENTS"][name].imperviousness / 100
         inside = shapely.contains_xy(poly, x, y)
         cn[inside] = 98 * imp + 74 * (1 - imp)
+        in_catchment |= inside
 
     # --- boundary loop (edges used by one triangle), counter-clockwise ------
     edges = np.sort(np.vstack([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]), axis=1)
@@ -159,6 +172,7 @@ def build_surface(inp_path, max_area=12.0, street_halfwidth=4.0, street_depth=0.
     outlet = np.hypot(x[loop] - ox, y[loop] - oy) < 25.0              # 50 m wide outlet
 
     return UrbanSurface(x=x, y=y, triangles=tri.astype(int), bottom=z, cn=cn,
+                        in_catchment=in_catchment,
                         boundary=loop, outlet=outlet, manholes=manholes,
                         scale=s, origin=(x0, y0))
 

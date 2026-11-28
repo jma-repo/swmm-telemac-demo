@@ -22,3 +22,10 @@ data/calgary/case/*.cli
 data/calgary/case/*_20??-*/
 data/calgary/case/t2d_calgary.log
 data/malpasset_geo/*.tif
+# two-way run products (re-created by run_coupled_2way.py)
+data/telemac/urban2way/*.slf
+data/telemac/urban2way/*.cli
+data/telemac/urban2way/*.so
+data/telemac/urban2way/*.out
+data/telemac/urban2way/PE*.LOG
+data/telemac/urban2way/user_fortran-*/

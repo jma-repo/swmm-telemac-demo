@@ -1,0 +1,631 @@
+Warning: using SerafinFile. It is recommended to build the HERMES extension module for better performance and to enable support for several mesh file formats.
+Mesh 21733 nodes; storm 156.2 mm; exchange every 10 s
+  ~> Checking keyword/rubrique coherence
+ MASTER PROCESSOR NUMBER            0  OF THE GROUP OF            1
+ READ_CONFIG: FILE CONFIG NOT FOUND: CONFIG
+ DEFAULTS VALUES OF LU AND LNG:            6  AND            2
+ LISTING OF TELEMAC2D------------------------------------------------------------------------------
+
+                TTTTT  EEEEE  L      EEEEE  M   M  AAAAA  CCCCC
+                  T    E      L      E      MM MM  A   A  C    
+                  T    EEE    L      EEE    M M M  AAAAA  C    
+                  T    E      L      E      M   M  A   A  C    
+                  T    EEEEE  LLLLL  EEEEE  M   M  A   A  CCCCC
+                                                               
+                        2D    VERSION 9.1    FORTRAN 2003       
+
+
+
+
+
+
+
+                        ~^~^~^~^~^~^~^~^~^~^~^^~^~^~^~^~^~     
+                          ~                            ~       
+                               \   '    o      '               
+                               /\ o       \  o                 
+                             >=)'>    '   /\ '                 
+                               \/   \   >=)'>        ~         
+                               /    /\    \/                   
+                        ~         >=)'>   /     .              
+                                    \/                   )     
+                                    /                   (      
+                                          ~          )   )     
+                          }     ~              (    (   (      
+                         {                      )    )   )     
+                          }  }         .       (    (   (      
+                         {  {               /^^^^^^^^^^^^      
+                        ^^^^^^^^^\         /                   
+                                  ^^^^^^^^^                    
+
+
+
+
+
+
+  
+ DIFFERENT NUMBER OF PARALLEL PROCESSORS:
+ DECLARED BEFORE (CASE OF COUPLING ?):           1
+ TELEMAC-2D :           0
+ VALUE            1  IS KEPT
+
+                   ********************************************
+                   *               LECDON:                    *
+                   *        AFTER CALLING DAMOCLES            *
+                   *        CHECKING OF DATA  READ            *
+                   *         IN THE STEERING FILE             *
+                   ********************************************
+
+
+ EXITING LECDON. NAME OF THE STUDY:
+ EX1 RAIN ON MESH WITH PIPES                                             
+
+ OPENING FILES FOR TELEMAC2D               
+ OPENING: T2DFO1-hyetograph.txt
+ OPENING: T2DGEO-geo_example1.slf
+ OPENING: T2DCLI-geo_example1.cli
+ OPENING: T2DRES-r2d_2way.slf
+
+
+
+                          *****************************
+                          *    MEMORY ORGANIZATION    *
+                          *****************************
+
+
+
+ READ_MESH_INFO: TITLE= EPA SWMM EXAMPLE 1 SURFACE - SYNTHETIC DEM                              
+            NUMBER OF ELEMENTS:    42988
+            NUMBER OF POINTS:    21733
+
+            TYPE OF ELEMENT: TRIANGLE            
+            TYPE OF BND ELEMENT: POINT               
+
+            SINGLE PRECISION FORMAT (R4)
+  
+ MXPTEL (BIEF) : MAXIMUM NUMBER OF ELEMENTS AROUND A POINT:  10
+                 MAXIMUM NUMBER OF POINTS AROUND A POINT:  10
+ USER_CORRXY (BIEF):NO MODIFICATION OF COORDINATES
+
+ MESH: MESH   ALLOCATED
+
+
+
+                     *************************************
+                     *    END OF MEMORY ORGANIZATION:    *
+                     *************************************
+
+ INITIALIZING TELEMAC2D FOR        
+ INBIEF (BIEF): NOT A VECTOR MACHINE (ACCORDING TO YOUR DATA)
+ VARIABLE CN                               FOUND IN THE GEOMETRY FILE
+ STRCHE (BIEF): NO MODIFICATION OF FRICTION
+
+
+ THERE IS     1 LIQUID BOUNDARIES:
+
+ BOUNDARY    1 : 
+  BEGINS AT BOUNDARY POINT:      149 , WITH GLOBAL NUMBER:      2138
+  AND COORDINATES:     380.7390           8.889500    
+  ENDS AT BOUNDARY POINT:      161 , WITH GLOBAL NUMBER:      2049
+  AND COORDINATES:     424.6170           8.200500    
+
+ THERE IS     1 SOLID BOUNDARIES:
+
+ BOUNDARY    1 : 
+  BEGINS AT BOUNDARY POINT:      161 , WITH GLOBAL NUMBER:      2049
+  AND COORDINATES:     424.6170           8.200500    
+  ENDS AT BOUNDARY POINT:      149 , WITH GLOBAL NUMBER:      2138
+  AND COORDINATES:     380.7390           8.889500    
+
+ USER_CORFON (TELEMAC2D): NO MODIFICATION OF BOTTOM
+
+
+ CORFON (TELEMAC2D): NO BOTTOM SMOOTHINGS
+
+
+================================================================================
+ ITERATION        0    TIME:   0.0000 S
+ TELEMAC2D INITIALIZED
+
+================================================================================
+ ITERATION      600    TIME: 10 MN   0.0000 S   (      600.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.2435700E-02 M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):   1 ITERATIONS
+ GRACJG (BIEF) :  SOLUTION X=0 BECAUSE L2-NORM OF B VERY SMALL:    0.000000    
+ POSITIVE DEPTHS OBTAINED IN     1 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    0.000000     M3
+     FLUX BOUNDARY    1:    -0.000000     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     ABSOLUTE ERROR IN VOLUME AT T =        600.0    S:     0.000000    
+
+================================================================================
+ ITERATION     1200    TIME: 20 MN   0.0000 S   (     1200.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.5285800E-02 M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):   1 ITERATIONS
+ GRACJG (BIEF) :  SOLUTION X=0 BECAUSE L2-NORM OF B VERY SMALL:    0.000000    
+ POSITIVE DEPTHS OBTAINED IN     1 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    0.000000     M3
+     FLUX BOUNDARY    1:    -0.000000     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     ABSOLUTE ERROR IN VOLUME AT T =        1200.    S:     0.000000    
+
+================================================================================
+ ITERATION     1800    TIME: 30 MN   0.0000 S   (     1800.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.8733200E-02 M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  13 ITERATIONS
+ GRACJG (BIEF) :        1 ITERATIONS, ABSOLUTE PRECISION:   0.8316707E-14
+ POSITIVE DEPTHS OBTAINED IN    13 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :   0.9918838     M3
+     FLUX BOUNDARY    1:   -0.7436973E-12 M3/S  ( >0 : ENTERING  <0 : EXITING )
+     ADDITIONAL VOLUME DUE TO SOURCE TERMS:    0.2557894E-01 M3
+     RELATIVE ERROR IN VOLUME AT T =        1800.     S :    0.2951592E-14
+
+================================================================================
+ ITERATION     2400    TIME: 40 MN   0.0000 S   (     2400.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.1311410E-01 M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  12 ITERATIONS
+ GRACJG (BIEF) :        0 ITERATIONS, ABSOLUTE PRECISION:   0.9264029E-06
+ POSITIVE DEPTHS OBTAINED IN    13 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    98.10283     M3
+     FLUX BOUNDARY    1:   -0.1346872E-06 M3/S  ( >0 : ENTERING  <0 : EXITING )
+     ADDITIONAL VOLUME DUE TO SOURCE TERMS:    0.2989430     M3
+     RELATIVE ERROR IN VOLUME AT T =        2400.     S :   -0.1758662E-14
+
+================================================================================
+ ITERATION     3000    TIME: 50 MN   0.0000 S   (     3000.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.1914760E-01 M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  12 ITERATIONS
+ GRACJG (BIEF) :        1 ITERATIONS, ABSOLUTE PRECISION:   0.3837234E-09
+ POSITIVE DEPTHS OBTAINED IN    12 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    451.2954     M3
+     FLUX BOUNDARY    1:   -0.1218257E-04 M3/S  ( >0 : ENTERING  <0 : EXITING )
+     ADDITIONAL VOLUME DUE TO SOURCE TERMS:    0.8774916     M3
+     RELATIVE ERROR IN VOLUME AT T =        3000.     S :    0.1924061E-14
+
+================================================================================
+ ITERATION     3600    TIME:  1 H  0 MIN   0.0000 S   (     3600.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.2882030E-01 M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  13 ITERATIONS
+ GRACJG (BIEF) :        2 ITERATIONS, ABSOLUTE PRECISION:   0.4741478E-08
+ POSITIVE DEPTHS OBTAINED IN    13 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    1494.962     M3
+     FLUX BOUNDARY    1:   -0.1354739E-02 M3/S  ( >0 : ENTERING  <0 : EXITING )
+     ADDITIONAL VOLUME DUE TO SOURCE TERMS:     2.435494     M3
+     RELATIVE ERROR IN VOLUME AT T =        3600.     S :   -0.7235984E-14
+
+================================================================================
+ ITERATION     4200    TIME:  1 H 10 MIN   0.0000 S   (     4200.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.5174010E-01 M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  11 ITERATIONS
+ GRACJG (BIEF) :        3 ITERATIONS, ABSOLUTE PRECISION:   0.5981149E-06
+ POSITIVE DEPTHS OBTAINED IN    11 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    5235.663     M3
+     FLUX BOUNDARY    1:   -0.7681663     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     ADDITIONAL VOLUME DUE TO SOURCE TERMS:     9.694610     M3
+     RELATIVE ERROR IN VOLUME AT T =        4200.     S :   -0.5986535E-14
+
+================================================================================
+ ITERATION     4800    TIME:  1 H 20 MIN   0.0000 S   (     4800.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.9494910E-01 M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  11 ITERATIONS
+ GRACJG (BIEF) :        6 ITERATIONS, RELATIVE PRECISION:   0.9383158E-07
+ POSITIVE DEPTHS OBTAINED IN    12 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    10757.38     M3
+     FLUX BOUNDARY    1:    -13.50064     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     ADDITIONAL VOLUME DUE TO SOURCE TERMS:     13.33523     M3
+     RELATIVE ERROR IN VOLUME AT T =        4800.     S :   -0.3577853E-14
+
+================================================================================
+ ITERATION     5400    TIME:  1 H 30 MIN   0.0000 S   (     5400.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.1129428     M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  11 ITERATIONS
+ GRACJG (BIEF) :        5 ITERATIONS, ABSOLUTE PRECISION:   0.4160226E-06
+ POSITIVE DEPTHS OBTAINED IN    11 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    7466.103     M3
+     FLUX BOUNDARY    1:    -9.352112     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     ADDITIONAL VOLUME DUE TO SOURCE TERMS:     6.360314     M3
+     RELATIVE ERROR IN VOLUME AT T =        5400.     S :    0.5606177E-14
+
+================================================================================
+ ITERATION     6000    TIME:  1 H 40 MIN   0.0000 S   (     6000.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.1234902     M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  12 ITERATIONS
+ GRACJG (BIEF) :        4 ITERATIONS, ABSOLUTE PRECISION:   0.7571993E-06
+ POSITIVE DEPTHS OBTAINED IN    13 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    5816.166     M3
+     FLUX BOUNDARY    1:    -4.658387     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     ADDITIONAL VOLUME DUE TO SOURCE TERMS:     4.053535     M3
+     RELATIVE ERROR IN VOLUME AT T =        6000.     S :    0.3418992E-14
+
+================================================================================
+ ITERATION     6600    TIME:  1 H 50 MIN   0.0000 S   (     6600.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.1308585     M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  14 ITERATIONS
+ GRACJG (BIEF) :        4 ITERATIONS, ABSOLUTE PRECISION:   0.4877548E-06
+ POSITIVE DEPTHS OBTAINED IN    14 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    4991.059     M3
+     FLUX BOUNDARY    1:    -2.808141     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     ADDITIONAL VOLUME DUE TO SOURCE TERMS:     2.951314     M3
+     RELATIVE ERROR IN VOLUME AT T =        6600.     S :   -0.8417397E-14
+
+================================================================================
+ ITERATION     7200    TIME:  2 H  0 MIN   0.0000 S   (     7200.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.1365020     M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  15 ITERATIONS
+ GRACJG (BIEF) :        4 ITERATIONS, ABSOLUTE PRECISION:   0.2204733E-06
+ POSITIVE DEPTHS OBTAINED IN    15 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    4464.122     M3
+     FLUX BOUNDARY    1:    -2.012899     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     ADDITIONAL VOLUME DUE TO SOURCE TERMS:     2.316987     M3
+     RELATIVE ERROR IN VOLUME AT T =        7200.     S :   -0.6379629E-15
+
+================================================================================
+ ITERATION     7800    TIME:  2 H 10 MIN   0.0000 S   (     7800.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.1410743     M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  15 ITERATIONS
+ GRACJG (BIEF) :        4 ITERATIONS, ABSOLUTE PRECISION:   0.1315849E-06
+ POSITIVE DEPTHS OBTAINED IN    15 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    4127.089     M3
+     FLUX BOUNDARY    1:    -1.491901     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     ADDITIONAL VOLUME DUE TO SOURCE TERMS:     1.908394     M3
+     RELATIVE ERROR IN VOLUME AT T =        7800.     S :   -0.5143017E-14
+
+================================================================================
+ ITERATION     8400    TIME:  2 H 20 MIN   0.0000 S   (     8400.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.1449208     M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  15 ITERATIONS
+ GRACJG (BIEF) :        4 ITERATIONS, ABSOLUTE PRECISION:   0.6691612E-07
+ POSITIVE DEPTHS OBTAINED IN    14 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    3871.839     M3
+     FLUX BOUNDARY    1:    -1.271864     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     ADDITIONAL VOLUME DUE TO SOURCE TERMS:     1.624543     M3
+     RELATIVE ERROR IN VOLUME AT T =        8400.     S :   -0.1516871E-14
+
+================================================================================
+ ITERATION     9000    TIME:  2 H 30 MIN   0.0000 S   (     9000.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.1482445     M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  14 ITERATIONS
+ GRACJG (BIEF) :        4 ITERATIONS, ABSOLUTE PRECISION:   0.3881384E-07
+ POSITIVE DEPTHS OBTAINED IN    14 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    3670.674     M3
+     FLUX BOUNDARY    1:    -1.072606     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     ADDITIONAL VOLUME DUE TO SOURCE TERMS:     1.416297     M3
+     RELATIVE ERROR IN VOLUME AT T =        9000.     S :    0.5857393E-15
+
+================================================================================
+ ITERATION     9600    TIME:  2 H 40 MIN   0.0000 S   (     9600.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.1511742     M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  14 ITERATIONS
+ GRACJG (BIEF) :        3 ITERATIONS, ABSOLUTE PRECISION:   0.7309835E-06
+ POSITIVE DEPTHS OBTAINED IN    14 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    3503.477     M3
+     FLUX BOUNDARY    1:   -0.9432055     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     ADDITIONAL VOLUME DUE TO SOURCE TERMS:     1.257199     M3
+     RELATIVE ERROR IN VOLUME AT T =        9600.     S :    0.4545559E-14
+
+================================================================================
+ ITERATION    10200    TIME:  2 H 50 MIN   0.0000 S   (    10200.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.1537968     M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  14 ITERATIONS
+ GRACJG (BIEF) :        3 ITERATIONS, ABSOLUTE PRECISION:   0.4848292E-06
+ POSITIVE DEPTHS OBTAINED IN    14 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    3363.157     M3
+     FLUX BOUNDARY    1:   -0.8480990     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     ADDITIONAL VOLUME DUE TO SOURCE TERMS:     1.131798     M3
+     RELATIVE ERROR IN VOLUME AT T =       0.1020E+05 S :   -0.6823774E-15
+
+================================================================================
+ ITERATION    10800    TIME:  3 H  0 MIN   0.0000 S   (    10800.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.1561732     M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  13 ITERATIONS
+ GRACJG (BIEF) :        3 ITERATIONS, ABSOLUTE PRECISION:   0.3026652E-06
+ POSITIVE DEPTHS OBTAINED IN    13 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    3241.860     M3
+     FLUX BOUNDARY    1:   -0.7725023     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     ADDITIONAL VOLUME DUE TO SOURCE TERMS:     1.030334     M3
+     RELATIVE ERROR IN VOLUME AT T =       0.1080E+05 S :   -0.1198226E-13
+
+================================================================================
+ ITERATION    11400    TIME:  3 H 10 MIN   0.0000 S   (    11400.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.1561732     M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  14 ITERATIONS
+ GRACJG (BIEF) :        3 ITERATIONS, ABSOLUTE PRECISION:   0.9611219E-07
+ POSITIVE DEPTHS OBTAINED IN    14 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    2609.136     M3
+     FLUX BOUNDARY    1:   -0.5428321     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     RELATIVE ERROR IN VOLUME AT T =       0.1140E+05 S :    0.4372663E-14
+
+================================================================================
+ ITERATION    12000    TIME:  3 H 20 MIN   0.0000 S   (    12000.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.1561732     M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  14 ITERATIONS
+ GRACJG (BIEF) :        2 ITERATIONS, ABSOLUTE PRECISION:   0.6280549E-06
+ POSITIVE DEPTHS OBTAINED IN    14 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    2188.692     M3
+     FLUX BOUNDARY    1:   -0.3461234     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     RELATIVE ERROR IN VOLUME AT T =       0.1200E+05 S :    0.2160244E-14
+
+================================================================================
+ ITERATION    12600    TIME:  3 H 30 MIN   0.0000 S   (    12600.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.1561732     M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  14 ITERATIONS
+ GRACJG (BIEF) :        2 ITERATIONS, ABSOLUTE PRECISION:   0.1723082E-06
+ POSITIVE DEPTHS OBTAINED IN    14 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    1907.861     M3
+     FLUX BOUNDARY    1:   -0.2374525     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     RELATIVE ERROR IN VOLUME AT T =       0.1260E+05 S :    0.5016837E-14
+
+================================================================================
+ ITERATION    13200    TIME:  3 H 40 MIN   0.0000 S   (    13200.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.1561732     M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  15 ITERATIONS
+ GRACJG (BIEF) :        2 ITERATIONS, ABSOLUTE PRECISION:   0.6895689E-07
+ POSITIVE DEPTHS OBTAINED IN    15 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    1706.582     M3
+     FLUX BOUNDARY    1:   -0.1725871     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     RELATIVE ERROR IN VOLUME AT T =       0.1320E+05 S :   -0.7109739E-15
+
+================================================================================
+ ITERATION    13800    TIME:  3 H 50 MIN   0.0000 S   (    13800.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.1561732     M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  14 ITERATIONS
+ GRACJG (BIEF) :        2 ITERATIONS, ABSOLUTE PRECISION:   0.5371844E-07
+ POSITIVE DEPTHS OBTAINED IN    14 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+{
+  "runtime_s": 208.6,
+  "to_pipes_m3": 8056.0,
+  "to_surface_m3": 2106.8,
+  "storm_depth_mm": 156.2,
+  "inlet": {
+    "weir_coef": 1.65,
+    "weir_length": 3.0,
+    "orifice_coef": 0.6,
+    "orifice_area": 0.5,
+    "max_fraction": 0.8,
+    "min_depth": 0.005
+  }
+}
+     VOLUME IN THE DOMAIN :    1556.022     M3
+     FLUX BOUNDARY    1:   -0.1292488     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     RELATIVE ERROR IN VOLUME AT T =       0.1380E+05 S :   -0.2011484E-14
+
+================================================================================
+ ITERATION    14400    TIME:  4 H  0 MIN   0.0000 S   (    14400.0000 S)
+--------------------------------------------------------------------------------
+                    DIFFUSION-PROPAGATION STEP    
+  
+
+--------------------------------------------------------------------------------
+     RUNOFF_SCS_CN : ACCUMULATED RAINFALL :    0.1561732     M
+--------------------------------------------------------------------------------
+
+ CVTRVF_NERD_2 (SCHEME 13 OR 14):  14 ITERATIONS
+ GRACJG (BIEF) :        2 ITERATIONS, ABSOLUTE PRECISION:   0.1880257E-07
+ POSITIVE DEPTHS OBTAINED IN    14 ITERATIONS
+--------------------------------------------------------------------------------
+                       BALANCE OF WATER VOLUME    
+     VOLUME IN THE DOMAIN :    1437.867     M3
+     FLUX BOUNDARY    1:   -0.1023234     M3/S  ( >0 : ENTERING  <0 : EXITING )
+     RELATIVE ERROR IN VOLUME AT T =       0.1440E+05 S :    0.1122962E-13
+
+
+
+                     *************************************
+                     *    END OF MEMORY ORGANIZATION:    *
+                     *************************************
+
+
+
+
+ CORRECT END OF RUN
+
+
+
+ ELAPSE TIME : 
+                              3  MINUTES
+                             25  SECONDS

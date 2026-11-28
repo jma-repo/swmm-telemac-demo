@@ -51,10 +51,42 @@ COMMON = {
 }
 
 
+# Finite-element set-up with a FIXED time step. Needed for the two-way run:
+# through the Python API, one "time step" of the finite-volume solver with a
+# variable time step runs to the end of the simulation, so it cannot be
+# coupled step by step. Settings follow the official 'pluie' rain example and
+# the Malpasset case (NERD advection, tidal flats). Used by both approaches.
+FE_NUMERICS = {
+    "EQUATIONS": "'SAINT-VENANT FE'",
+    "VARIABLE TIME-STEP": "NO",
+    "TIME STEP": "1.",
+    "GRAPHIC PRINTOUT PERIOD": "60",                 # every 60 s
+    "LISTING PRINTOUT PERIOD": "600",
+    "TREATMENT OF THE LINEAR SYSTEM": "2",           # wave equation
+    "TYPE OF ADVECTION": "14;5",                     # NERD: positive depths on wet/dry fronts
+    "SUPG OPTION": "0;0",
+    "MAXIMUM NUMBER OF ITERATIONS FOR ADVECTION SCHEMES": "50",
+    "TIDAL FLATS": "YES",
+    "OPTION FOR THE TREATMENT OF TIDAL FLATS": "1",
+    "TREATMENT OF NEGATIVE DEPTHS": "2",
+    "MASS-LUMPING ON H": "1.",
+    "CONTINUITY CORRECTION": "YES",
+    "FREE SURFACE GRADIENT COMPATIBILITY": "0.9",
+    "SOLVER": "1",
+    "SOLVER ACCURACY": "1.E-6",
+    "MAXIMUM NUMBER OF ITERATIONS FOR SOLVER": "200",
+    "TURBULENCE MODEL": "1",
+    "VELOCITY DIFFUSIVITY": "1.E-6",
+}
+
+
 def write_cas(path, title, results, duration_s, outlet_level, extra):
     keys = {"TITLE": f"'{title}'", "RESULTS FILE": f"'{results}'",
             "DURATION": f"{duration_s:.1f}", **COMMON,
             "PRESCRIBED ELEVATIONS": f"{outlet_level:.2f}", **extra}
+    if "SAINT-VENANT FE" in keys["EQUATIONS"]:          # drop finite-volume-only keys
+        for k in ("FINITE VOLUME SCHEME", "DESIRED COURANT NUMBER", "DIFFUSION OF VELOCITY"):
+            keys.pop(k, None)
     lines = ["/ written by run_urban_2d.py"]
     for k, v in keys.items():
         # TELEMAC reads only 72 characters per line: wrap long lists after ';'
@@ -127,6 +159,7 @@ def main():
         print(f"Coupled: {len(names)} flooding manholes, {vol:.0f} m3 injected")
         write_cas(case / "t2d_coupled.cas", "EX1 SWMM FLOODING ON 2D SURFACE",
                   "r2d_coupled.slf", duration, outlet_level, {
+                      **FE_NUMERICS,                 # same numerics as the two-way run
                       "ABSCISSAE OF SOURCES": ";".join(f"{v:.2f}" for v in xs),
                       "ORDINATES OF SOURCES": ";".join(f"{v:.2f}" for v in ys),
                       "WATER DISCHARGE OF SOURCES": ";".join("0." for _ in xs),

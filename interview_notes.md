@@ -235,3 +235,25 @@ It depends on the question.
 - **Check:** at Bow at Calgary (05BH004), the modelled peak is 1,832 m³/s against 1,840 m³/s observed.
 - **Weak point:** the stage rise is over-predicted, about 4.2 m against 2.5 m observed. The 30 m DSM includes buildings and trees and has no bathymetry, so the channel conveyance is too small.
 - **Point for CHI:** the same scripted workflow works on a real Canadian river with free data in an afternoon. A real study would swap in LiDAR, surveyed bathymetry, hourly inflows and calibrated roughness.
+
+---
+
+### 20. "You ran rain-on-mesh with pipes and SWMM hydrology with pipes. Why don't they agree?"
+Same pipes, storm and 28.7 ha catchment, two-way coupled through TelApy and pyswmm.
+
+| | Approach 1: SWMM hydrology | Approach 2: rain on the mesh |
+|---|---|---|
+| Water into the pipes | 32,700 m³ | 8,100 m³ |
+| Peak outfall flow | 1.46 m³/s | 1.02 m³/s |
+| Area flooded deeper than 10 cm | 1.1 ha | 1.8 ha |
+
+Where they agree: runoff volume per hectare is within about 7% (Horton vs curve number).
+
+Why they differ:
+1. **Inlet capture.** SWMM sends 100% of subcatchment runoff straight into its outlet manhole, with unlimited inlet capacity. On the mesh, water must reach one of only 13 manholes (one per junction) through inlets of limited size (3 m weir), so most of it flows past them to the low corner. A real network has many catch basins, so inlet representation controls rain-on-mesh results.
+2. **Timing.** The curve-number initial abstraction holds back the first 8–13 mm, even on roads. SWMM's impervious areas run off almost at once, so Approach 1's outfall rises from 10 min and Approach 2's from about 70 min.
+3. **Where water enters.** Inflow concentrates at a few low manholes, so upstream pipes surcharge locally while the trunk main is not full (1.02 against 1.46 m³/s).
+
+Takeaway: neither approach is "right". Rain-on-mesh needs realistic catch basins and loss parameters; lumped hydrology needs realistic subcatchment widths and assumes perfect capture. I would calibrate both against observed flows.
+
+Coupling details: exchange every 10 s using a weir or orifice law at each manhole; depth edits on the mesh, inflow in SWMM. The volumes agree with SWMM's own report (External Inflow = 8,056 m³, Flooding Loss = 2,107 m³; continuity −0.08%).

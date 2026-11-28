@@ -1,6 +1,6 @@
 {
   "coupled": {
-    "runtime_s": 55.1,
+    "runtime_s": 74.6,
     "sources": [
       "9",
       "10",
@@ -15,8 +15,8 @@
     ],
     "swmm_flood_volume_m3": 16304.9,
     "initial_volume_m3": 0.0,
-    "final_volume_m3": 79.24858,
-    "relative_error_cumulated": 1.845991e-05,
+    "final_volume_m3": 278.2749,
+    "relative_error_cumulated": -4.153329e-15,
     "correct_end": true
   },
   "rain": {
