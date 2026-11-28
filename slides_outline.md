@@ -1,4 +1,4 @@
-# 15-minute talk (current deck, 16 slides)
+# 15-minute talk (current deck, 17 slides; aim for ~12 min)
 
 Slide titles state facts. Each case shows its input parameters (value, reason, file) before the results.
 Full parameter tables: `docs/input_parameters.md`.
@@ -16,11 +16,14 @@ Full parameter tables: `docs/input_parameters.md`.
 | 9 | Case A sensitivity: Strickler K ±20% | 6:45–7:15 |
 | 10 | Case B inputs: 1D SWMM | 7:15–8:15 |
 | 11 | Case B 1D results: 18 scenarios | 8:15–9:15 |
-| 12 | Case B inputs: 1D–2D with TELEMAC-2D | 9:15–10:15 |
-| 13 | Case B 1D–2D results: SWMM overflow vs rain-on-mesh | 10:15–11:30 |
-| 14 | Limitations and next steps | 11:30–12:30 |
-| 15 | Relevance to the role at CHI | 12:30–13:45 |
-| 16 | Questions | 13:45–15:00 |
+| 12 | Case B inputs: two 1D–2D approaches | 9:15–10:15 |
+| 13 | Case B results: approach 1 (SWMM hydrology, one-way) vs approach 2 (rain on mesh + pipes, two-way) | 10:15–11:00 |
+| 14 | Why the two approaches differ | 11:00–11:45 |
+| 15 | Limitations and next steps | 11:45–12:30 |
+| 16 | Relevance to the role at CHI | 12:30–13:45 |
+| 17 | Questions | 13:45–15:00 |
+
+If short of time, skip slide 9 (sensitivity) and slide 4 (workflow).
 
 Removed from the deck (still in the repo): the 3D animation, the Calgary 2013 model and the separate 1D/2D bridge slide.
 
