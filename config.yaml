@@ -23,6 +23,7 @@ telemac:
     - {name: "P14 (floodplain near Fréjus)", x: 12723.0, y: 2485.0}
 
 render:
+  backdrop: satellite       # satellite (Sentinel-2) or hillshade, for Malpasset maps
   fps: 12
   dpi: 110
   width_px: 1280
@@ -35,6 +36,10 @@ render:
   orbit_degrees: 90         # 3D camera orbit over the whole animation
   vertical_exaggeration: 5.0
   depth_vmax_3d: 25.0       # tighter colour range so shallow floodplain water reads blue
+
+georef:                     # Malpasset mesh -> UTM 32N, fitted to the Copernicus DEM
+  folder: data/malpasset_geo
+  dem_tile: Copernicus_DSM_COG_10_N43_00_E006_00_DEM.tif
 
 # --------------------------- Part B: SWMM 1D --------------------------------
 # Chicago design storm (Keifer & Chu, 1957) built from an IDF curve of the form

@@ -46,8 +46,16 @@ class FloodMap:
     def __init__(self, ax, res, cfg, quiver=True):
         self.res, self.cfg, self.ax = res, cfg, ax
         r = cfg["render"]
-        shade, extent = hillshade_image(res)
-        ax.imshow(shade, extent=extent, origin="lower", cmap="gray", vmin=0, vmax=1, zorder=0)
+        if r.get("backdrop") == "satellite":
+            from chi_demo.georef import cached_satellite
+            ext = (*VIEW["xlim"], *VIEW["ylim"])
+            rgb, _ = cached_satellite(res, cfg, ext)
+            ax.imshow(rgb, extent=ext, origin="upper", zorder=0)
+            ax.text(0.995, 0.005, "Imagery: contains modified Copernicus Sentinel data 2023",
+                    transform=ax.transAxes, ha="right", va="bottom", fontsize=7, color="white", zorder=5)
+        else:
+            shade, extent = hillshade_image(res)
+            ax.imshow(shade, extent=extent, origin="lower", cmap="gray", vmin=0, vmax=1, zorder=0)
         cmap = plt.get_cmap(DEPTH_CMAP).copy()
         cmap.set_bad(alpha=0)                                    # dry cells transparent
         self.depth = ax.tripcolor(res.triangulation(), np.zeros(len(res.triangles)),
@@ -57,7 +65,8 @@ class FloodMap:
                                   norm=PowerNorm(0.5, vmin=r["depth_vmin"], vmax=r["depth_vmax"]))
         ax.plot(DAM[:, 0], DAM[:, 1], color="#ec4647", lw=3, zorder=3)
         ax.annotate("Malpasset dam", DAM[1], xytext=(-10, 12), textcoords="offset points",
-                    ha="right", fontsize=9, color="#ec4647", weight="bold")
+                    ha="right", fontsize=9, color="#ec4647", weight="bold",
+                    bbox=dict(fc="white", ec="none", alpha=0.8, pad=1.5))
         ax.set_aspect("equal")
         ax.set(**VIEW)
         ax.set_xticks([]), ax.set_yticks([])
@@ -77,8 +86,9 @@ class FloodMap:
     def _scale_bar(self, length=2000):
         x0 = VIEW["xlim"][1] - length - 600
         y0 = VIEW["ylim"][0] + 500
-        self.ax.plot([x0, x0 + length], [y0, y0], color="#191919", lw=4, solid_capstyle="butt", zorder=4)
-        self.ax.text(x0 + length / 2, y0 + 200, "2 km", ha="center", va="bottom", fontsize=9, zorder=4)
+        self.ax.plot([x0, x0 + length], [y0, y0], color="white", lw=4, solid_capstyle="butt", zorder=4)
+        self.ax.text(x0 + length / 2, y0 + 200, "2 km", ha="center", va="bottom", fontsize=9, zorder=4,
+                     color="white", weight="bold")
 
     def update(self, k):
         res, thr = self.res, self.cfg["render"]["dry_threshold"]

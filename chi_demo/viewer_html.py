@@ -46,7 +46,16 @@ def write_viewer(res, cfg, path, max_frames=101):
     frames = frame_indices(len(res.times_s), max_frames)
     depth_q = np.clip(res.depth[frames] / DEPTH_MAX * 255, 0, 255).round().astype(np.uint8)
     speed_q = np.clip(res.speed[frames] / SPEED_MAX * 255, 0, 255).round().astype(np.uint8)
-    png, extent = _hillshade_png(res)
+    if cfg["render"].get("backdrop") == "satellite":       # Sentinel-2, already in mesh frame
+        from chi_demo.georef import cached_satellite
+        from chi_demo.telemac_plots import VIEW
+        extent = (*VIEW["xlim"], *VIEW["ylim"])
+        rgb, _ = cached_satellite(res, cfg, extent)
+        buf = io.BytesIO()
+        plt.imsave(buf, rgb, format="jpeg", pil_kwargs={"quality": 85})
+        png = base64.b64encode(buf.getvalue()).decode("ascii")
+    else:
+        png, extent = _hillshade_png(res)
     payload = {
         "n_nodes": len(res.x), "n_frames": len(frames),
         "x": _b64(res.x.astype(np.float32)), "y": _b64(res.y.astype(np.float32)),
@@ -109,7 +118,7 @@ canvas { display:block; width:100%; }
 <body>
 <header>
   <h1>Malpasset dam-break (2 Dec 1959) &mdash; openTELEMAC-2D results</h1>
-  <div class="sub">26,000-triangle unstructured mesh &middot; NERD scheme &middot; 4,000 s simulated. Hover for values, click to plot a point.</div>
+  <div class="sub">26,000-triangle unstructured mesh &middot; NERD scheme &middot; 4,000 s simulated. Hover for values, click to plot a point. Imagery: contains modified Copernicus Sentinel data 2023.</div>
 </header>
 <main>
   <section class="card">
@@ -141,7 +150,7 @@ const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).
 const map = document.getElementById('map'), ctx = map.getContext('2d');
 const ts = document.getElementById('ts'), tctx = ts.getContext('2d');
 const slider = document.getElementById('slider'); slider.max = F - 1;
-const hill = new Image(); hill.src = 'data:image/png;base64,' + D.hillshade;
+const hill = new Image(); hill.src = 'data:image/' + (D.hillshade.startsWith('/9j/') ? 'jpeg' : 'png') + ';base64,' + D.hillshade;
 const [ex0, ex1, ey0, ey1] = D.extent;
 let frame = 0, playing = false, variable = 'depth', pinned = null, sx, sy, ox, oy, W, H;
 

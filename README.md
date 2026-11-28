@@ -38,6 +38,7 @@ chi_demo/
   swmm_plots.py             summary chart + network animation
   telemac_io.py             read .slf with xarray-selafin -> numpy dataclass
   telemac_plots.py          matplotlib tripcolor flood map, dashboard, validation vs physical model
+  georef.py                 fit the Malpasset mesh to UTM 32N (Copernicus DEM) + Sentinel-2 backdrop
   telemac_3d.py             PyVista terrain + water surface + camera orbit
   viewer_html.py            single-file offline HTML viewer (canvas, slider, hover, click-to-plot)
   calgary.py                DEM mosaic/reprojection, river centre lines, channel burning, mesh, rating curve
@@ -46,6 +47,7 @@ chi_demo/
   anim.py                   save a matplotlib animation as MP4/GIF
 pcswmm/export_max_depths.py IronPython-2.7-compatible PCSWMM script (stdlib only)
 docs/1d2d_bridge.md         how Part A and Part B couple in a 1D/2D model
+docs/input_parameters.md    every input: value, reason, file where it is set
 tests/                      pytest: IDF maths, storm volume, scenario building, .slf reading, mass conservation
 slides_outline.md           15-minute talk
 interview_notes.md          12 likely questions with short answers

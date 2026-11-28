@@ -21,3 +21,4 @@ data/calgary/case/*.slf
 data/calgary/case/*.cli
 data/calgary/case/*_20??-*/
 data/calgary/case/t2d_calgary.log
+data/malpasset_geo/*.tif

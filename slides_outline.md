@@ -1,3 +1,33 @@
+# 15-minute talk (current deck, 16 slides)
+
+Slide titles state facts. Each case shows its input parameters (value, reason, file) before the results.
+Full parameter tables: `docs/input_parameters.md`.
+
+| # | Slide | Time |
+|---|---|---|
+| 1 | SWMM 1D and TELEMAC-2D modelling with Python | 0:00–0:15 |
+| 2 | Background | 0:15–1:00 |
+| 3 | Scope: two modelling cases | 1:00–1:45 |
+| 4 | Workflow: inputs are files, runs are scripts | 1:45–2:45 |
+| 5 | Governing equations and assumptions | 2:45–3:45 |
+| 6 | Case A inputs: 2D dam-break with TELEMAC-2D | 3:45–4:45 |
+| 7 | Case A results: Malpasset (+ live HTML viewer) | 4:45–6:00 |
+| 8 | Case A validation: 1964 physical model | 6:00–6:45 |
+| 9 | Case A sensitivity: Strickler K ±20% | 6:45–7:15 |
+| 10 | Case B inputs: 1D SWMM | 7:15–8:15 |
+| 11 | Case B 1D results: 18 scenarios | 8:15–9:15 |
+| 12 | Case B inputs: 1D–2D with TELEMAC-2D | 9:15–10:15 |
+| 13 | Case B 1D–2D results: SWMM overflow vs rain-on-mesh | 10:15–11:30 |
+| 14 | Limitations and next steps | 11:30–12:30 |
+| 15 | Relevance to the role at CHI | 12:30–13:45 |
+| 16 | Questions | 13:45–15:00 |
+
+Removed from the deck (still in the repo): the 3D animation, the Calgary 2013 model and the separate 1D/2D bridge slide.
+
+---
+
+## Earlier outline (for reference)
+
 # 15-minute talk: "From pipes to floodplain"
 
 Informal format: about 8 slides, two live moments (the HTML viewer and the terminal). Each slide
